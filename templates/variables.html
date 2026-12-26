@@ -1,95 +1,148 @@
 {% extends "base.html" %}
+
+{% block title %}Айнымалылар және деректер типтері — Python оқу сайты{% endblock %}
+
 {% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Айнымалылар және деректер типтері</h1>
+    <p class="course-objective">Мәнге атау беруді, оны жаңартуды және мәтіннің, санның, логикалық мәннің айырмасын үйренесіз.</p>
+</header>
+<section aria-labelledby="variables-how">
+    <h2 id="variables-how">Мәнге атау беру және оны жаңарту</h2>
+    <p>Айнымалы — мәнге сілтейтін атау. <code>age = 14</code> жолындағы <code>=</code> белгісі оң жақтағы мәнді <code>age</code> атауына меншіктейді. Кейін осы атауды есептеуде немесе <code>print()</code> ішінде қолдануға болады.</p>
+    <div class="feature-card course-example">
+        <h3>Мысал: мән қалай өзгереді?</h3>
+        <pre class="course-code"><code>age = 14
+age = age + 1
+print(age)  # 15</code></pre>
+        <p>Екінші жол алдымен бұрынғы мәнге <code>1</code> қосады. Содан кейін <code>age</code> атауына жаңа мән беріледі.</p>
+    </div>
+</section>
 
-<h1>📦 Айнымалылар (Variables)</h1>
+<section aria-labelledby="variables-types">
+    <h2 id="variables-types">Деректер типтері</h2>
+    <p>Python типті мәнге қарай анықтайды. <code>type()</code> функциясы сол мәннің типін көрсетеді.</p>
+    <div class="course-table" role="region" aria-label="Деректер типтерінің кестесі" tabindex="0">
+        <table>
+            <thead><tr><th scope="col">Тип</th><th scope="col">Мағынасы</th><th scope="col">Мысал</th></tr></thead>
+            <tbody>
+                <tr><th scope="row"><code>int</code></th><td>Бүтін сан</td><td><code>age = 14</code></td></tr>
+                <tr><th scope="row"><code>str</code></th><td>Мәтіндік жол</td><td><code>name = "Аружан"</code></td></tr>
+                <tr><th scope="row"><code>float</code></th><td>Жылжымалы нүктелі сан</td><td><code>height = 1.62</code></td></tr>
+                <tr><th scope="row"><code>bool</code></th><td>Логикалық мән</td><td><code>is_ready = True</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>Атау әріптен немесе <code>_</code> таңбасынан басталады және бос орынсыз жазылады. Бас және кіші әріптер ажыратылады, сондықтан <code>age</code> пен <code>Age</code> — екі бөлек атау.</p>
+</section>
+<section class="course-practice" aria-labelledby="variables-practice">
+    <h2 id="variables-practice">Оқушы туралы деректерді өзгертіңіз</h2>
+    <ol>
+        <li><code>name</code> мен <code>city</code> мәндерін өзіңізге сай өзгертіңіз.</li>
+        <li><code>age</code> мәнін <code>16</code> етіп қойыңыз. Бес жылдан кейінгі жасты тексеріңіз.</li>
+        <li><code>age</code> мәнін уақытша <code>"16"</code> деп жазыңыз. Нәтижені қарап, одан кейін тырнақшаларды алып тастаңыз.</li>
+    </ol>
 
-<div class="video-wrapper">
-    <iframe 
-        src="https://www.youtube.com/embed/nTbPOCShQ6I" 
-        title="Python Variables"
-        allowfullscreen>
-    </iframe>
-</div>
-
-<p>
-    <strong>Айнымалы</strong> — бұл мәліметтерді сақтауға арналған атаулы "қорапша". Біз бұл қорапшаға сан, мәтін немесе басқа да ақпаратты сақтап, кейін оны бағдарлама ішінде аты арқылы шақыра аламыз.
-</p>
-
-<hr>
-
-<h2>📊 Негізгі деректер типтері</h2>
-<p>Python-да айнымалының түрін көрсету міндетті емес, ол өзі анықтайды:</p>
-
-<table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; background: var(--surface); border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
-    <tr style="background: var(--sidebar-bg); color: white; text-align: left;">
-        <th style="padding: 14px; font-weight: 800;">Тип аты</th>
-        <th style="padding: 14px; font-weight: 800;">Мағынасы</th>
-        <th style="padding: 14px; font-weight: 800;">Мысал</th>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding: 12px;"><code>int</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Бүтін сандар</td>
-        <td style="padding: 12px;"><code>age = 15</code></td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding: 12px;"><code>str</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Мәтіндік жолдар</td>
-        <td style="padding: 12px;"><code>name = "Sanzhar"</code></td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding: 12px;"><code>float</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Ондық сандар</td>
-        <td style="padding: 12px;"><code>pi = 3.14</code></td>
-    </tr>
-    <tr>
-        <td style="padding: 12px;"><code>bool</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Логикалық мән</td>
-        <td style="padding: 12px;"><code>is_active = True</code></td>
-    </tr>
-</table>
-
-<hr>
-
-<h2>🛠 Тәжірибелік алаң</h2>
-<p>Айнымалыларды құрып, олардың мәндерін экранға шығарып көр:</p>
-
-<div class="editor-container">
-    <textarea id="code" rows="10">
-# Айнымалыларды жариялау
-name = "Aruzhan"
+        <label class="course-output-label" for="code">Python коды</label>
+        <div class="editor-container">
+            <textarea id="code" rows="15" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-shortcuts">name = "Аружан"
 age = 14
-city = "Almaty"
+city = "Алматы"
+height = 1.62
+is_ready = True
 
-# Шығару
-print("Аты-жөні:", name)
-print("Жасы:", age)
+print("Аты:", name)
 print("Қаласы:", city)
+print("Бес жылдан кейінгі жасы:", age + 5)
 
-# Айнымалымен математикалық амал жасау
-future_age = age + 5
-print("5 жылдан кейінгі жасы:", future_age)
-    </textarea>
-</div>
+print(type(name))
+print(type(age))
+print(type(height))
+print(type(is_ready))
+</textarea>
+        </div>
+        <div class="btn-row">
+            <button class="btn-run" id="run-btn" type="button">Кодты іске қосу</button>
+            <button class="btn-clear" id="clear-btn" type="button">Нәтижені тазарту</button>
+        </div>
+        <p class="hint" id="editor-shortcuts"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> — іске қосу. <kbd>Tab</kbd> — шегініс. Редактордан шығу үшін <kbd>Esc</kbd>, содан кейін <kbd>Tab</kbd> басыңыз.</p>
+        <p class="course-output-label" id="editor-result">Нәтиже</p>
+        <pre id="output" role="status" aria-labelledby="editor-result" aria-atomic="true">Нәтиже осында шығады.</pre>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Не себепті қате шығады?</summary>
+        <p><code>16</code> — бүтін сан, ал <code>"16"</code> — мәтін. Python мәтінге <code>5</code> санын тікелей қоса алмайды. Егер мәтінде бүтін сан жазылса, <code>int("16") + 5</code> өрнегінің нәтижесі <code>21</code> болады.</p>
+    </details>
+</section>
+<section aria-labelledby="variables-more">
+    <h2 id="variables-more">Қосымша материалдар</h2>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Бейнесабақты ашу</summary>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/nTbPOCShQ6I" title="Айнымалылар мен деректер типтері" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </details>
+    <p><a href="https://codepen.io/zlreibuh-the-sasster/pen/yyaBJRr" target="_blank" rel="noopener noreferrer">CodePen-дегі қосымша тапсырмаларды ашу</a></p>
+</section>
+{% endblock %}
 
-<button class="btn-run" onclick="runCode()">▶ Run Code</button>
+{% block lesson_scripts %}
+<script>
+(function () {
+    const lessonText = window.courseText;
+    const codeEl   = document.getElementById("code");
+    const outputEl = document.getElementById("output");
+    const runBtn   = document.getElementById("run-btn");
+    const clearBtn = document.getElementById("clear-btn");
 
-<div style="margin-top: 15px; color: var(--text-soft); font-size: 14px;">Нәтиже:</div>
-<pre id="output">Нәтиже осында шығады...</pre>
+    const runLabel = runBtn.textContent;
 
-<div class="feature-card" style="margin-top: 30px; border-left: 5px solid var(--danger); background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, var(--surface) 100%);">
-    <h4 style="color: var(--danger); font-size: 20px; font-weight: 800; margin-bottom: 10px;">⚠️ Маңызды ережелер:</h4>
-    <ul style="margin-bottom: 0; color: var(--text-main); padding-left: 20px;">
-        <li style="margin-bottom: 8px;">Айнымалы аты сандардан басталмауы керек.</li>
-        <li style="margin-bottom: 8px;">Арасында бос орын (пробел) болмауы тиіс (оның орнына <code>_</code> қолданыңыз).</li>
-        <li>Python регистрге сезімтал (<code>Age</code> мен <code>age</code> — екі түрлі айнымалы).</li>
-    </ul>
-</div>
+    async function runCode() {
+        if (runBtn.disabled) return;
+        const program = codeEl.value;
 
-<a href="https://codepen.io/zlreibuh-the-sasster/pen/yyaBJRr" 
-   target="_blank" 
-   class="btn-primary" 
-   style="text-decoration: none; display: inline-block; margin-top: 20px;">
-    📦 CodePen-дегі айнымалылар тапсырмасы
-</a>
+        runBtn.disabled = true;
+        runBtn.textContent = lessonText("Іске қосылуда…", "Выполняется…");
+        outputEl.classList.remove("error");
+        outputEl.textContent = "";
 
+        try {
+            await window.PythonRuntime.run(program, text => { outputEl.textContent += text; });
+            if (!outputEl.textContent) {
+                outputEl.textContent = lessonText("Код сәтті орындалды (экранға ештеңе шықпады).", "Код выполнен. Программа ничего не вывела.");
+            }
+        } catch (error) {
+            outputEl.classList.add("error");
+            outputEl.textContent += (outputEl.textContent ? "\n" : "") + lessonText("Қате: ", "Ошибка: ") + String(error);
+        } finally {
+            runBtn.disabled = false;
+            runBtn.textContent = runLabel;
+        }
+    }
+
+    runBtn.addEventListener("click", runCode);
+
+    clearBtn.addEventListener("click", function () {
+        outputEl.className = "";
+        outputEl.textContent = lessonText("Нәтиже осында шығады.", "Здесь появится результат.");
+    });
+
+    // Ctrl+Enter — іске қосу, Tab — шегініс (4 бос орын)
+    let exitWithTab = false;
+    codeEl.addEventListener("blur", function () { exitWithTab = false; });
+    codeEl.addEventListener("keydown", function (e) {
+        const allowsTab = exitWithTab;
+        exitWithTab = e.key === "Escape";
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            runCode();
+        } else if (e.key === "Tab" && !e.shiftKey && !allowsTab) {
+            e.preventDefault();
+            const s = codeEl.selectionStart, end = codeEl.selectionEnd;
+            codeEl.setRangeText("    ", s, end, "end");
+        }
+    });
+})();
+</script>
 {% endblock %}

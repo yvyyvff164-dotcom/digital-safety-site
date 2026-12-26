@@ -1,100 +1,153 @@
 {% extends "base.html" %}
+
+{% block title %}Шартты операторлар — Python оқу сайты{% endblock %}
+
 {% block content %}
-
-<h1>🔀 Шартты операторлар (if, elif, else)</h1>
-
-<div class="video-wrapper">
-    <iframe 
-        width="100%" 
-        height="360"
-        src="https://www.youtube.com/embed/EKcp1xuM-l0"
-        allowfullscreen>
-    </iframe>
-</div>
-
-<p>
-    Python-да бағдарламаның белгілі бір бағытпен жүруі <b>шарттарға</b> байланысты. 
-    Бұл «егер күн ашық болса, далаға шығамын, әйтпесе үйде отырамын» деген логикамен жұмыс іштеді.
-</p>
-
-<hr>
-
-<h2>📊 Салыстыру операторлары</h2>
-<p>Шарттарды құру үшін келесі белгілер қолданылады:</p>
-
-<!-- Стилизованная таблица под дизайн вашего сайта -->
-<table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; background: var(--surface); border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
-    <tr style="background: var(--sidebar-bg); color: white;">
-        <th style="padding: 14px; font-weight: 800; text-align: center;">Оператор</th>
-        <th style="padding: 14px; font-weight: 800; text-align: left;">Мағынасы</th>
-        <th style="padding: 14px; font-weight: 800; text-align: left;">Мысал</th>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
-        <td style="padding: 12px; text-align: center;"><code>==</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Тең болады</td>
-        <td style="padding: 12px;"><code>x == 5</code></td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
-        <td style="padding: 12px; text-align: center;"><code>!=</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Тең емес</td>
-        <td style="padding: 12px;"><code>x != 0</code></td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
-        <td style="padding: 12px; text-align: center;"><code>&gt; / &lt;</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Үлкен / Кіші</td>
-        <td style="padding: 12px;"><code>x &gt; 10</code></td>
-    </tr>
-    <tr style="transition: var(--transition);">
-        <td style="padding: 12px; text-align: center;"><code>and / or</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Және / Немесе</td>
-        <td style="padding: 12px;"><code>a > 5 and b < 10</code></td>
-    </tr>
-</table>
-
-<hr>
-
-<h2>🛠 Тәжірибелік алаң (Sandbox)</h2>
-<p>Төмендегі кодты өзгертіп, <b>Run</b> батырмасын басып тексеріп көр:</p>
-
-<div class="editor-container">
-    <textarea id="code" rows="12">
-# Санды өзгертіп көріңіз
-n = 15
-
-if n > 20:
-    print("Сан 20-дан үлкен")
-elif n == 15:
-    print("Сан дәл 15-ке тең")
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Шартты операторлар</h1>
+    <p class="course-objective">Бағдарламаға нәтижені шартқа қарай таңдауды үйретіңіз. if, elif, else тармақтарын ұпайлар мен кіру ережесі арқылы тексересіз.</p>
+</header>
+<section aria-labelledby="conditions-how">
+    <h2 id="conditions-how">Бағдарлама тармақты қалай таңдайды?</h2>
+    <p><code>if</code> бірінші шартты тексереді. Ол жалған болса, Python <code>elif</code> шартын қарайды. Ешбір шарт ақиқат болмаса, <code>else</code> тармағы орындалады. Тармақтардың ішінде шегініс қалдырыңыз және әр шарт жолын қос нүктемен аяқтаңыз.</p>
+    <div class="feature-card course-example">
+        <h3>Мысал: ұпайды санатқа бөлу</h3>
+        <pre class="course-code"><code>score = 76
+if score &gt;= 90:
+    print("Өте жақсы")
+elif score &gt;= 70:
+    print("Жақсы")
 else:
-    print("Сан кішкентай")
+    print("Тағы жаттығыңыз")</code></pre>
+        <p><code>76 &gt;= 90</code> шарты жалған, ал <code>76 &gt;= 70</code> шарты ақиқат. Сондықтан экранға <strong>Жақсы</strong> шығады. 90-нан басталатын шарт бірінші тұруы қажет, өйткені 90 саны екі шартқа да сай келеді.</p>
+    </div>
+</section>
 
-# Күрделі шарт мысалы
-login = "admin"
-password = "123"
+<section aria-labelledby="conditions-operators">
+    <h2 id="conditions-operators">Салыстыру және логикалық амалдар</h2>
+    <div class="course-table" role="region" aria-label="Шарт құру амалдары" tabindex="0">
+        <table>
+            <thead><tr><th scope="col">Амал</th><th scope="col">Мағынасы</th><th scope="col">Мысал</th></tr></thead>
+            <tbody>
+                <tr><th scope="row"><code>==</code>, <code>!=</code></th><td>Тең, тең емес</td><td><code>score == 70</code></td></tr>
+                <tr><th scope="row"><code>&gt;</code>, <code>&lt;</code></th><td>Үлкен, кіші</td><td><code>score &gt; 70</code></td></tr>
+                <tr><th scope="row"><code>&gt;=</code>, <code>&lt;=</code></th><td>Үлкен немесе тең, кіші немесе тең</td><td><code>score &gt;= 70</code></td></tr>
+                <tr><th scope="row"><code>and</code>, <code>or</code></th><td>Екі шарт та ақиқат, кемінде бір шарт ақиқат</td><td><code>age &gt;= 12 and has_ticket</code></td></tr>
+                <tr><th scope="row"><code>not</code></th><td>Логикалық мәнді кері айналдырады</td><td><code>not has_ticket</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p><code>score = 70</code> мәнді меншіктейді. Ал <code>score == 70</code> сол мәннің 70-ке теңдігін тексереді.</p>
+</section>
+<section class="course-practice" aria-labelledby="conditions-practice">
+    <h2 id="conditions-practice">Шектегі мәндерді тексеріңіз</h2>
+    <ol>
+        <li><code>score</code> айнымалысына кезекпен <code>90</code>, <code>70</code> және <code>69</code> мәндерін қойыңыз. Әр іске қосуда қай тармақ орындалатынын белгілеңіз.</li>
+        <li><code>has_ticket</code> мәнін <code>False</code> етіңіз. Жасы 12-ден асса да, кіруге бола ма?</li>
+        <li><code>and</code> сөзін <code>or</code> сөзіне ауыстырыңыз. Осы өзгеріс неліктен басқа нәтиже береді?</li>
+    </ol>
 
-if login == "admin" and password == "123":
-    print("Жүйеге кіру рұқсат етілді!")
+        <label class="course-output-label" for="code">Python коды</label>
+        <div class="editor-container">
+            <textarea id="code" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-shortcuts">score = 76
+
+if score >= 90:
+    print("Өте жақсы")
+elif score >= 70:
+    print("Жақсы")
 else:
-    print("Қате логин немесе пароль!")
-    </textarea>
-</div>
+    print("Тағы жаттығыңыз")
 
-<button class="btn-run" onclick="runCode()">▶ Run Code</button>
+age = 14
+has_ticket = True
+if age >= 12 and has_ticket:
+    print("Іс-шараға кіре аласыз")
+else:
+    print("Кіру шарты орындалмады")
+</textarea>
+        </div>
+        <div class="btn-row">
+            <button class="btn-run" id="run-btn" type="button">Кодты іске қосу</button>
+            <button class="btn-clear" id="clear-btn" type="button">Нәтижені тазарту</button>
+        </div>
+        <p class="hint" id="editor-shortcuts"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> — іске қосу. <kbd>Tab</kbd> — шегініс. Редактордан шығу үшін <kbd>Esc</kbd>, содан кейін <kbd>Tab</kbd> басыңыз.</p>
+        <p class="course-output-label" id="editor-result">Нәтиже</p>
+        <pre id="output" role="status" aria-labelledby="editor-result" aria-atomic="true">Нәтиже осында шығады.</pre>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Жауаптарды тексеру</summary>
+        <p>90 ұпайда <code>if</code>, 70 ұпайда <code>elif</code>, 69 ұпайда <code>else</code> тармағы орындалады. Билет <code>False</code> болса, <code>and</code> арқылы жазылған шарт жалған. <code>or</code> қолданғанда жас шартының өзі жеткілікті болады.</p>
+    </details>
+</section>
+<section aria-labelledby="conditions-more">
+    <h2 id="conditions-more">Қосымша материалдар</h2>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Бейнесабақты ашу</summary>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/EKcp1xuM-l0" title="Python тіліндегі шартты операторлар" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </details>
+    <p><a href="https://codepen.io/zlreibuh-the-sasster/pen/MYjgeLM" target="_blank" rel="noopener noreferrer">CodePen-дегі қосымша тапсырмаларды ашу</a></p>
+</section>
+{% endblock %}
 
-<div style="margin-top: 15px; color: var(--text-soft); font-size: 14px;">Нәтиже (Output):</div>
-<pre id="output">Нәтиже осында шығады...</pre>
+{% block lesson_scripts %}
+<script>
+(function () {
+    const lessonText = window.courseText;
+    const codeEl   = document.getElementById("code");
+    const outputEl = document.getElementById("output");
+    const runBtn   = document.getElementById("run-btn");
+    const clearBtn = document.getElementById("clear-btn");
 
-<div class="feature-card" style="margin-top: 30px; border-left: 5px solid var(--danger); background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, var(--surface) 100%);">
-    <h4 style="color: var(--danger); font-size: 20px; font-weight: 800; margin-bottom: 10px;">⚠️ Есіңде сақта:</h4>
-    <p style="color: var(--text-main); margin-bottom: 0;">Python-да <code>if</code>, <code>elif</code> және <code>else</code>-ден кейін міндетті түрде <b>қос нүкте (:)</b> қойылады және келесі жол <b>бос орынмен (отступ)</b> басталуы керек!</p>
-</div>
+    const runLabel = runBtn.textContent;
 
-<h2>🧪 Қосымша тапсырма</h2>
-<a href="https://codepen.io/zlreibuh-the-sasster/pen/MYjgeLM" 
-   target="_blank" 
-   class="btn-primary" 
-   style="text-decoration: none; display: inline-block; margin-top: 10px;">
-    🔀 CodePen-дегі тапсырманы ашу
-</a>
+    async function runCode() {
+        if (runBtn.disabled) return;
+        const program = codeEl.value;
 
+        runBtn.disabled = true;
+        runBtn.textContent = lessonText("Іске қосылуда…", "Выполняется…");
+        outputEl.classList.remove("error");
+        outputEl.textContent = "";
+
+        try {
+            await window.PythonRuntime.run(program, text => { outputEl.textContent += text; });
+            if (!outputEl.textContent) {
+                outputEl.textContent = lessonText("Код сәтті орындалды (экранға ештеңе шықпады).", "Код выполнен. Программа ничего не вывела.");
+            }
+        } catch (error) {
+            outputEl.classList.add("error");
+            outputEl.textContent += (outputEl.textContent ? "\n" : "") + lessonText("Қате: ", "Ошибка: ") + String(error);
+        } finally {
+            runBtn.disabled = false;
+            runBtn.textContent = runLabel;
+        }
+    }
+
+    runBtn.addEventListener("click", runCode);
+
+    clearBtn.addEventListener("click", function () {
+        outputEl.className = "";
+        outputEl.textContent = lessonText("Нәтиже осында шығады.", "Здесь появится результат.");
+    });
+
+    // Ctrl+Enter — іске қосу, Tab — шегініс (4 бос орын)
+    let exitWithTab = false;
+    codeEl.addEventListener("blur", function () { exitWithTab = false; });
+    codeEl.addEventListener("keydown", function (e) {
+        const allowsTab = exitWithTab;
+        exitWithTab = e.key === "Escape";
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            runCode();
+        } else if (e.key === "Tab" && !e.shiftKey && !allowsTab) {
+            e.preventDefault();
+            const s = codeEl.selectionStart, end = codeEl.selectionEnd;
+            codeEl.setRangeText("    ", s, end, "end");
+        }
+    });
+})();
+</script>
 {% endblock %}

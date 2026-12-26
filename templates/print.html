@@ -1,87 +1,148 @@
 {% extends "base.html" %}
+
+{% block title %}print() және нәтиже шығару — Python оқу сайты{% endblock %}
+
 {% block content %}
-
-<h1>🖨 Print() командасы және мәліметтерді шығару</h1>
-
-<div class="video-wrapper">
-    <iframe
-        width="100%"
-        height="360"
-        src="https://www.youtube.com/embed/2B91x1IG4W0"
-        title="Print командасы"
-        allowfullscreen>
-    </iframe>
-</div>
-
-<p>
-    <code>print()</code> — бұл Python-дағы ең жиі қолданылатын функция. Оның негізгі мақсаты — бағдарлама орындалуының нәтижесін экранға (консольге) шығару. 
-</p>
-
-<hr>
-
-<h2>💡 Print() функциясының құпиялары</h2>
-
-<p>Көпшілік тек мәтін шығаруды біледі, бірақ <code>print()</code>-тің пайдалы параметрлері бар:</p>
-<ul>
-    <li><strong>sep=" "</strong> — элементтер арасына қандай белгі қоюды анықтайды (әдепкі бойынша бос орын).</li>
-    <li><strong>end="\n"</strong> — жол соңына не қоюды анықтайды (әдепкі бойынша келесі жолға өту).</li>
-</ul>
-
-<div class="card-grid">
-    <div class="feature-card">
-        <h4>Мәтін шығару</h4>
-        <p><code>print("Сәлем!")</code></p>
+<header class="course-lesson-header">
+    <h1 class="lesson-title">print() және нәтиже шығару</h1>
+    <p class="course-objective">Мәтінді, сандарды және есептің нәтижесін экранға шығарыңыз. Бір жолдағы мәндерді қалай бөлуді де үйренесіз.</p>
+</header>
+<section aria-labelledby="print-how">
+    <h2 id="print-how">Мәтін мен сандарды шығару</h2>
+    <p>Мәтінді тырнақшаға алыңыз. Сан немесе арифметикалық өрнек тырнақшасыз жазылады. Бір <code>print()</code> шақыруына бірнеше мәнді үтірмен бөле отырып беруге болады.</p>
+    <div class="course-table" role="region" aria-label="print функциясының мысалдары" tabindex="0">
+        <table>
+            <thead><tr><th scope="col">Код</th><th scope="col">Нәтиже</th><th scope="col">Не орындалады?</th></tr></thead>
+            <tbody>
+                <tr><th scope="row"><code>print("2 + 3")</code></th><td><code>2 + 3</code></td><td>Тырнақшадағы мәтін сол күйінде шығады.</td></tr>
+                <tr><th scope="row"><code>print(2 + 3)</code></th><td><code>5</code></td><td>Python өрнекті есептейді.</td></tr>
+                <tr><th scope="row"><code>print("Қадам", 1)</code></th><td><code>Қадам 1</code></td><td>Екі мән арасына бос орын қойылады.</td></tr>
+            </tbody>
+        </table>
     </div>
-    <div class="feature-card">
-        <h4>Сандар мен есептер</h4>
-        <p><code>print(25 + 75)</code></p>
+</section>
+
+<section aria-labelledby="print-format">
+    <h2 id="print-format">Аралық белгі мен жолдың соңын өзгерту</h2>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3><code>sep</code> — мәндер арасындағы белгі</h3>
+            <p>Әдепкіде мәндер бір бос орынмен бөлінеді. Төмендегі код олардың арасына нүкте қояды.</p>
+            <pre class="course-code"><code>print("15", "04", "2026", sep=".")
+# Нәтиже: 15.04.2026</code></pre>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>end</code> — жол соңындағы белгі</h3>
+            <p>Әдепкіде келесі <code>print()</code> жаңа жолдан басталады. Төменде бірінші жол бос орынмен аяқталады.</p>
+            <pre class="course-code"><code>print("Оқу", end=" ")
+print("басталды!")
+# Нәтиже: Оқу басталды!</code></pre>
+        </div>
     </div>
-    <div class="feature-card">
-        <h4>Бірнеше мән</h4>
-        <p><code>print("A", "B", "C")</code></p>
-    </div>
-</div>
+</section>
+<section class="course-practice" aria-labelledby="print-practice">
+    <h2 id="print-practice">Нәтижені болжап, кодты іске қосыңыз</h2>
+    <ol>
+        <li>Бастапқы кодтың әр жолы не шығаратынын болжап, нәтижені тексеріңіз.</li>
+        <li><code>sep</code> мәнін өзгертіп, күнді <code>15-04-2026</code> түрінде шығарыңыз.</li>
+        <li>Соңғы екі <code>print()</code> көмегімен <code>Қадам 1</code> мәтінін бір жолға шығарыңыз.</li>
+    </ol>
 
-<hr>
-
-<h2>🧪 Тәжірибе жасап көр (Sandbox)</h2>
-
-<p>Төмендегі кодты өзгертіп, <strong>Run</strong> батырмасын басыңыз. Мысалы, <code>sep="-"</code> қосып көріңіз.</p>
-
-<div class="editor-container">
-    <textarea id="code" rows="10">
-# 1. Қарапайым шығару
-print("Python-ға қош келдіңіз!")
-
-# 2. Математикалық есептеу
+        <label class="course-output-label" for="code">Python коды</label>
+        <div class="editor-container">
+            <textarea id="code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-shortcuts">print("Python-ға қош келдіңіз!")
 print("5 + 10 =", 5 + 10)
 
-# 3. sep параметрін қолдану (арасын бөлу)
-print("01", "01", "2024", sep=".")
+print("15", "04", "2026", sep=".")
+print("Дайын", end=" → ")
+print("Тексеру")
+</textarea>
+        </div>
+        <div class="btn-row">
+            <button class="btn-run" id="run-btn" type="button">Кодты іске қосу</button>
+            <button class="btn-clear" id="clear-btn" type="button">Нәтижені тазарту</button>
+        </div>
+        <p class="hint" id="editor-shortcuts"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> — іске қосу. <kbd>Tab</kbd> — шегініс. Редактордан шығу үшін <kbd>Esc</kbd>, содан кейін <kbd>Tab</kbd> басыңыз.</p>
+        <p class="course-output-label" id="editor-result">Нәтиже</p>
+        <pre id="output" role="status" aria-labelledby="editor-result" aria-atomic="true">Нәтиже осында шығады.</pre>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Мүмкін шешімді көру</summary>
+        <pre class="course-code"><code>print("15", "04", "2026", sep="-")
+print("Қадам", end=" ")
+print(1)</code></pre>
+        <p>Тырнақшаға алынбаған атау айнымалы болуы мүмкін. Егер ол бұрын анықталмаса, Python <code>NameError</code> қатесін көрсетеді.</p>
+    </details>
+</section>
+<section aria-labelledby="print-more">
+    <h2 id="print-more">Қосымша материалдар</h2>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Бейнесабақты ашу</summary>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/2B91x1IG4W0" title="print() функциясы" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </details>
+    <p><a href="https://codepen.io/zlreibuh-the-sasster/pen/dPpbXqN" target="_blank" rel="noopener noreferrer">CodePen-дегі қосымша тапсырмаларды ашу</a></p>
+</section>
+{% endblock %}
 
-# 4. Бірнеше жолды біріктіру
-print("Бұл бірінші жол", end=" ---> ")
-print("Бұл жалғасы")
-    </textarea>
-</div>
+{% block lesson_scripts %}
+<script>
+(function () {
+    const lessonText = window.courseText;
+    const codeEl   = document.getElementById("code");
+    const outputEl = document.getElementById("output");
+    const runBtn   = document.getElementById("run-btn");
+    const clearBtn = document.getElementById("clear-btn");
 
-<button class="btn-run" onclick="runCode()">▶ Run Code</button>
+    const runLabel = runBtn.textContent;
 
-<div style="margin-top: 15px; color: #94a3b8; font-size: 14px;">Нәтиже (Output):</div>
-<pre id="output">Мұнда бағдарлама нәтижесі шығады...</pre>
+    async function runCode() {
+        if (runBtn.disabled) return;
+        const program = codeEl.value;
 
-<hr>
+        runBtn.disabled = true;
+        runBtn.textContent = lessonText("Іске қосылуда…", "Выполняется…");
+        outputEl.classList.remove("error");
+        outputEl.textContent = "";
 
-<div class="feature-card" style="border-left: 4px solid #22c55e;">
-    <h4>🧠 Өзіңді тексер:</h4>
-    <p>Мәтінді экранға шығару үшін ол міндетті түрде <b>тырнақшаға (" ")</b> алынуы керек. Егер тырнақшасыз жазсаңыз, Python оны айнымалы деп қабылдап, қате (NameError) береді.</p>
-</div>
+        try {
+            await window.PythonRuntime.run(program, text => { outputEl.textContent += text; });
+            if (!outputEl.textContent) {
+                outputEl.textContent = lessonText("Код сәтті орындалды (экранға ештеңе шықпады).", "Код выполнен. Программа ничего не вывела.");
+            }
+        } catch (error) {
+            outputEl.classList.add("error");
+            outputEl.textContent += (outputEl.textContent ? "\n" : "") + lessonText("Қате: ", "Ошибка: ") + String(error);
+        } finally {
+            runBtn.disabled = false;
+            runBtn.textContent = runLabel;
+        }
+    }
 
-<a href="https://codepen.io/zlreibuh-the-sasster/pen/dPpbXqN"
-   target="_blank"
-   class="btn-primary"
-   style="text-decoration: none; display: inline-block; margin-top: 20px;">
-    🧠 CodePen-дегі тапсырмаларды орындау
-</a>
+    runBtn.addEventListener("click", runCode);
 
+    clearBtn.addEventListener("click", function () {
+        outputEl.className = "";
+        outputEl.textContent = lessonText("Нәтиже осында шығады.", "Здесь появится результат.");
+    });
+
+    // Ctrl+Enter — іске қосу, Tab — шегініс (4 бос орын)
+    let exitWithTab = false;
+    codeEl.addEventListener("blur", function () { exitWithTab = false; });
+    codeEl.addEventListener("keydown", function (e) {
+        const allowsTab = exitWithTab;
+        exitWithTab = e.key === "Escape";
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            runCode();
+        } else if (e.key === "Tab" && !e.shiftKey && !allowsTab) {
+            e.preventDefault();
+            const s = codeEl.selectionStart, end = codeEl.selectionEnd;
+            codeEl.setRangeText("    ", s, end, "end");
+        }
+    });
+})();
+</script>
 {% endblock %}

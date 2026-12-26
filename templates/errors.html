@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_lesson_editor.html" import editor, solution with context %}
+
+{% block title %}Қателерді өңдеу — Python оқу сайты{% endblock %}
+
+{% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Қателерді өңдеу</h1>
+    <p class="course-objective">Қате шыққанда бағдарлама тоқтап қалмайтындай етіп жазасыз: пайдаланушы сан орнына сөз енгізсе, оған түсінікті хабарлама көрсетесіз.</p>
+</header>
+<section aria-labelledby="errors-how">
+    <h2 id="errors-how">try және except қалай жұмыс істейді</h2>
+    <p>Қате шығуы мүмкін кодты <code>try</code> блогына жазыңыз. Қате шықса, Python қалған жолдарды өткізіп жіберіп, <code>except</code> блогына көшеді. Қате болмаса, <code>except</code> орындалмайды.</p>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3>Қатені ұстау</h3>
+            <pre class="course-code"><code>try:
+    number = int("он")
+    print(number)
+except ValueError:
+    print("Бұл сан емес")</code></pre>
+            <p><code>int()</code> сөзді санға айналдыра алмайды, сондықтан <code>ValueError</code> шығады.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Бірнеше қате түрі</h3>
+            <pre class="course-code"><code>try:
+    print(10 / int("0"))
+except ValueError:
+    print("Бұл сан емес")
+except ZeroDivisionError:
+    print("Нөлге бөлуге болмайды")</code></pre>
+            <p>Python сәйкес келетін бірінші <code>except</code> блогын таңдайды.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>else</code> және <code>finally</code></h3>
+            <pre class="course-code"><code>try:
+    number = int("7")
+except ValueError:
+    print("Бұл сан емес")
+else:
+    print(number * 2)  # 14
+finally:
+    print("Дайын")</code></pre>
+            <p><code>else</code> қате болмаса ғана, ал <code>finally</code> әрқашан орындалады.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Қатенің түрін көрсетіңіз</h3>
+            <pre class="course-code"><code>try:
+    print(ages["Алия"])
+except NameError as error:
+    print(error)</code></pre>
+            <p>Жай <code>except:</code> барлық қатені жасырады, тіпті айнымалы атындағы қатені де. Сондықтан нақты түрін жазған дұрыс.</p>
+        </div>
+    </div>
+</section>
+<section class="course-practice" aria-labelledby="errors-practice">
+    <h2 id="errors-practice">Қатеден қорықпайтын калькулятор</h2>
+    <ol>
+        <li>Кодты іске қосып, <code>5</code> енгізіңіз. Содан кейін қайта іске қосып, сан орнына сөз жазыңыз. Қандай қате шықты?</li>
+        <li>Кодты <code>try</code> және <code>except ValueError</code> ішіне алып, түсінікті хабарлама шығарыңыз.</li>
+        <li><code>0</code> енгізіп көріңіз. Нөлге бөлу қатесіне арналған екінші <code>except</code> қосыңыз.</li>
+    </ol>
+{% set starter %}{% raw %}number = int(input("100 санын нешеге бөлеміз? "))
+print("Нәтиже:", 100 / number)
+{% endraw %}{% endset %}
+{{ editor(starter, 14) }}
+{% set answer %}{% raw %}try:
+    number = int(input("100 санын нешеге бөлеміз? "))
+    print("Нәтиже:", 100 / number)
+except ValueError:
+    print("Санды цифрмен жазыңыз.")
+except ZeroDivisionError:
+    print("Нөлге бөлуге болмайды."){% endraw %}{% endset %}
+{{ solution(answer) }}
+</section>
+{% endblock %}
+
+{% block lesson_scripts %}
+<script src="{{ url_for('static', filename='lesson-runner.js') }}"></script>
+{% endblock %}

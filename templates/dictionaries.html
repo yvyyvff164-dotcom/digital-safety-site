@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_lesson_editor.html" import editor, solution with context %}
+
+{% block title %}Сөздіктер — Python оқу сайты{% endblock %}
+
+{% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Сөздіктер</h1>
+    <p class="course-objective">Мәнді нөмірі бойынша емес, аты бойынша сақтап үйренесіз: сөздік құрып, мәнді оқып, өзгертіп, барлық жұпты циклмен шығарасыз.</p>
+</header>
+<section aria-labelledby="dictionaries-how">
+    <h2 id="dictionaries-how">Кілт және мән</h2>
+    <p>Сөздік (<code>dict</code>) жұптарды сақтайды: кілт және оған сәйкес мән. Телефон кітапшасындағыдай, аты бойынша нөмірді бірден табасыз. Жұптар фигуралы жақшаға жазылады, кілт пен мәннің арасына қос нүкте қойылады.</p>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3>Мәнді оқу</h3>
+            <pre class="course-code"><code>ages = {"Алия": 15, "Тимур": 17}
+print(ages["Алия"])         # 15
+print(ages.get("Дана", 0))  # 0</code></pre>
+            <p>Кілт жоқ болса, квадрат жақша <code>KeyError</code> қатесін береді, ал <code>get()</code> сіз көрсеткен мәнді қайтарады.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Қосу және өзгерту</h3>
+            <pre class="course-code"><code>ages["Дана"] = 16   # жаңа жұп
+ages["Алия"] = 18   # мән өзгерді
+del ages["Тимур"]    # жұп жойылды</code></pre>
+            <p>Кілт бұрын болмаса, жаңа жұп қосылады. Болса, ескі мән ауысады.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Барлық жұпты шығару</h3>
+            <pre class="course-code"><code>for name, age in ages.items():
+    print(name, age)</code></pre>
+            <p><code>items()</code> әр қадамда кілт пен мәнді бірге береді.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Кілттің бар-жоғын тексеру</h3>
+            <pre class="course-code"><code>if "Алия" in ages:
+    print("Табылды")</code></pre>
+            <p><code>in</code> мәндерді емес, кілттерді іздейді.</p>
+        </div>
+    </div>
+</section>
+<section class="course-practice" aria-labelledby="dictionaries-practice">
+    <h2 id="dictionaries-practice">Дүкен бағаларын есептеңіз</h2>
+    <ol>
+        <li>Кодты іске қосып, <code>prices</code> сөздігіндегі жұптардың қалай шыққанын қараңыз.</li>
+        <li><code>"шай"</code> кілтін 450 мәнімен қосыңыз, ал <code>"нан"</code> бағасын 200-ге өзгертіңіз.</li>
+        <li><code>cart</code> тізіміндегі тауарлардың жалпы құнын есептеңіз. Сөздікте жоқ тауар үшін <code>get()</code> арқылы 0 алыңыз. Нәтиже <code>1050</code> болуы керек.</li>
+    </ol>
+{% set starter %}{% raw %}prices = {"нан": 180, "сүт": 400}
+
+for name, price in prices.items():
+    print(name, "-", price)
+
+cart = ["нан", "сүт", "шай", "тұз"]
+total = 0
+
+# Тауарлардың жалпы құнын осында есептеңіз.
+{% endraw %}{% endset %}
+{{ editor(starter, 16) }}
+{% set answer %}{% raw %}prices = {"нан": 180, "сүт": 400}
+prices["шай"] = 450
+prices["нан"] = 200
+
+cart = ["нан", "сүт", "шай", "тұз"]
+total = 0
+for name in cart:
+    total += prices.get(name, 0)
+
+print(total)  # 1050{% endraw %}{% endset %}
+{{ solution(answer) }}
+</section>
+{% endblock %}
+
+{% block lesson_scripts %}
+<script src="{{ url_for('static', filename='lesson-runner.js') }}"></script>
+{% endblock %}

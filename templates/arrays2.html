@@ -1,45 +1,144 @@
 {% extends "base.html" %}
+
+{% block title %}Екіөлшемді массив: матрица — Python оқу сайты{% endblock %}
+
+{% block page_assets %}
+<style>
+    /* ==========================================
+        Бетке арналған қосымша стилизация
+    ========================================== */
+
+    .card-purple {
+        border-left: 5px solid var(--primary-2);
+    }
+    .card-purple h4 {
+        color: var(--primary-2);
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .card-success {
+        border-left: 5px solid var(--success);
+    }
+    .card-success h4 {
+        color: var(--success);
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .card-warning {
+        border-left: 5px solid #f59e0b;
+    }
+    .card-warning h4 {
+        color: #f59e0b;
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .course-answer { margin-top: 16px; }
+    .course-answer summary { font-weight: 700; cursor: pointer; }
+
+    .data-index-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        color: var(--text-main);
+    }
+
+    .data-index-table th,
+    .data-index-table td {
+        border: 1px solid var(--border);
+        padding: .55rem .65rem;
+        white-space: nowrap;
+    }
+
+    .data-index-table th { background: var(--surface-strong); }
+    .data-index-table strong {
+        display: inline-block;
+        min-width: 2ch;
+        padding: 2px 5px;
+        border-radius: 4px;
+        background: #dbeafe;
+        color: #1e3a8a;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 
-<h1>🧩 Екіөлшемді массивтер (2D Lists)</h1>
+<h1 class="lesson-title">Екіөлшемді массив: матрица</h1>
 
-<div class="video-wrapper">
-    <iframe 
-        src="https://www.youtube.com/embed/snP9qFu9tbo" 
-        title="Екіөлшемді массив Python"
-        allowfullscreen>
-    </iframe>
-</div>
+<p class="course-objective">Матрицаны тізімдерден тұратын тізім ретінде жазуға болады. Сыртқы тізім жолдарды, ал ішкі тізімдер сол жолдардағы мәндерді сақтайды.</p>
 
-<p>
-    <b>Екіөлшемді массив</b> — бұл тізімдердің ішіндегі тізім. Оны жолдар мен бағандардан тұратын <b>кесте</b> (матрица) ретінде елестетуге болады. Ойындардағы карталар, Excel кестелері және шахмат тақтасы осы құрылыммен жасалады.
-</p>
+<details class="course-media">
+    <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Бейнесабақты көру</summary>
+    <div class="video-wrapper">
+        <iframe
+            loading="lazy"
+            src="https://www.youtube.com/embed/snP9qFu9tbo"
+            title="Python матрицасы туралы бейнесабақ"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+</details>
 
-<hr>
 
-<h2>📍 Элементке қалай қол жеткіземіз?</h2>
+<h2>Жол мен бағанды таңдау</h2>
 <p>Екіөлшемді массивтегі белгілі бір мәнді алу үшін бізге екі индекс қажет:</p>
 
 <div class="feature-grid">
-    <div class="feature-card" style="border-left: 5px solid var(--primary-2); background: linear-gradient(180deg, rgba(0, 166, 251, 0.08) 0%, var(--surface) 100%);">
-        <h4 style="color: var(--primary-2); font-size: 20px; font-weight: 800; margin-bottom: 10px;">Бірінші индекс [i]</h4>
-        <p style="color: var(--text-main); margin-bottom: 0;">Қай <b>жолды</b> таңдайтыныңызды көрсетеді.</p>
+    <div class="feature-card card-purple">
+        <h4>Бірінші индекс [i]</h4>
+        <p style="margin-bottom: 0;">Қай <b>жолды</b> таңдайтыныңызды көрсетеді.</p>
     </div>
-    <div class="feature-card" style="border-left: 5px solid var(--success); background: linear-gradient(180deg, rgba(22, 163, 74, 0.08) 0%, var(--surface) 100%);">
-        <h4 style="color: var(--success); font-size: 20px; font-weight: 800; margin-bottom: 10px;">Екінші индекс [j]</h4>
-        <p style="color: var(--text-main); margin-bottom: 0;">Сол жолдың ішіндегі қай <b>бағанды</b> (элементті) алатыныңызды көрсетеді.</p>
+
+    <div class="feature-card card-success">
+        <h4>Екінші индекс [j]</h4>
+        <p style="margin-bottom: 0;">Сол жолдың ішіндегі қай <b>бағанды</b> (элементті) алатыныңызды көрсетеді.</p>
     </div>
 </div>
 
-<hr>
 
-<h2>🧪 Тәжірибелік алаң (Sandbox)</h2>
-<p>Матрицадағы сандарды өзгертіп, олардың қалай шақырылатынын тексер:</p>
+<section class="course-example" aria-labelledby="worked-example">
+    <h3 id="worked-example">Мысал. Матрицаның ортасындағы санды оқу</h3>
+    <p>Жолдар мен бағандар 0-ден нөмірленеді. <code>matrix[1]</code> екінші жолды алады, ал <code>matrix[1][1]</code> сол жолдағы екінші мәнді қайтарады.</p>
+    <div class="course-table table-scroll" tabindex="0" role="region" aria-label="Матрицадағы индекстер">
+        <table class="data-index-table" aria-label="Матрицадағы индекстер">
+            <thead>
+                <tr><td></td><th scope="col">0-баған</th><th scope="col">1-баған</th><th scope="col">2-баған</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">0-жол</th><td>10</td><td>20</td><td>30</td></tr>
+                <tr><th scope="row">1-жол</th><td>40</td><td><strong>50</strong></td><td>60</td></tr>
+                <tr><th scope="row">2-жол</th><td>70</td><td>80</td><td>90</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
 
+<section class="course-practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">Практика</h2>
+    <h3>Матрицадан екі мәнді оқу</h3>
+    <ol>
+        <li>Үлгідегі <code>matrix</code> айнымалысын пайдаланыңыз. Бірінші жолдың үшінші мәнін және үшінші жолдың бірінші мәнін индекспен алыңыз.</li>
+        <li>Екі мәнді бірге қосып, олардың қосындысын шығарыңыз.</li>
+    </ol>
+    <p><strong>Күтілетін нәтиже</strong> <code>100</code></p>
+
+<label class="course-output-label" for="code">Python редакторы</label>
 <div class="editor-container">
-    <textarea id="code" rows="12">
+    <textarea id="code" aria-describedby="code-hint" rows="14" autocomplete="off" autocapitalize="off" spellcheck="false">
 # 3x3 матрица құру
-matrix = [,  # 0-жол,  # 1-жол
+matrix = [
+    [10, 20, 30],  # 0-жол
+    [40, 50, 60],  # 1-жол
     [70, 80, 90]   # 2-жол
 ]
 
@@ -53,24 +152,85 @@ print("Соңғы сан:", matrix[2][2])
 print("Толық матрица:")
 for row in matrix:
     print(row)
-    </textarea>
+</textarea>
 </div>
 
-<button class="btn-run" onclick="runCode()">▶ Run Code</button>
+<div class="btn-row">
+    <button class="btn-run" id="run-btn" type="button">Кодты іске қосу</button>
+    <button class="btn-clear" id="clear-btn" type="button">Нәтижені тазалау</button>
+</div>
+<p class="hint" id="code-hint">Пернетақтамен іске қосу үшін Ctrl + Enter немесе ⌘ + Enter басыңыз.</p>
 
-<div style="margin-top: 15px; color: var(--text-soft); font-size: 14px;">Нәтиже (Output):</div>
-<pre id="output">Нәтиже осында шығады...</pre>
+<p class="course-output-label" id="output-label">Нәтиже</p>
+<pre id="output" role="status" aria-labelledby="output-label" tabindex="0">Нәтиже осында шығады...</pre>
+    <details class="course-answer">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Шешім үлгісін көру</summary>
+        <pre class="course-code"><code>first = matrix[0][2]
+second = matrix[2][0]
+print(first + second)</code></pre>
+    </details>
+</section>
 
-<div class="feature-card" style="margin-top: 30px; border-left: 5px solid var(--warning); background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--surface) 100%);">
-    <h4 style="color: var(--warning); font-size: 20px; font-weight: 800; margin-bottom: 10px;">💡 Есіңде сақта:</h4>
-    <p style="color: var(--text-main); margin-bottom: 0;"><code>matrix[0]</code> деп жазсаңыз, ол бірінші санды емес, <b>тұтас бірінші жолды</b> қайтарады.</p>
+<div class="feature-card card-warning" style="margin-top: 30px;">
+    <h4><span data-float-icon aria-hidden="true">💡</span> Есіңде сақта:</h4>
+    <p style="margin-bottom: 0;"><code>matrix[0]</code> деп жазсаңыз, ол бірінші санды емес, <b>тұтас бірінші жолды</b> қайтарады.</p>
 </div>
 
-<a href="https://codepen.io/zlreibuh-the-sasster/pen/RNGbGQY" 
-   target="_blank" 
-   class="btn-primary" 
-   style="text-decoration: none; display: inline-block; margin-top: 20px;">
-    🚀 Екіөлшемді массив тапсырмаларын орындау
+<a href="https://codepen.io/zlreibuh-the-sasster/pen/RNGbGQY"
+   target="_blank"
+   rel="noopener"
+   class="btn-primary-action">
+    <span data-float-icon aria-hidden="true">🚀</span> Екіөлшемді массив тапсырмаларын орындау
 </a>
+{% endblock %}
 
+{% block lesson_scripts %}
+<script>
+(function () {
+    const lessonText = window.courseText;
+    const codeEl   = document.getElementById("code");
+    const outputEl = document.getElementById("output");
+    const runBtn   = document.getElementById("run-btn");
+    const clearBtn = document.getElementById("clear-btn");
+
+    const runLabel = runBtn.textContent;
+
+    async function runCode() {
+        if (runBtn.disabled) return;
+        const program = codeEl.value;
+
+        runBtn.disabled = true;
+        runBtn.textContent = lessonText("Іске қосылуда…", "Выполняется…");
+        outputEl.classList.remove("error");
+        outputEl.textContent = "";
+
+        try {
+            await window.PythonRuntime.run(program, text => { outputEl.textContent += text; });
+            if (!outputEl.textContent) {
+                outputEl.textContent = lessonText("Код сәтті орындалды (экранға ештеңе шықпады).", "Код выполнен (программа ничего не вывела).");
+            }
+        } catch (error) {
+            outputEl.classList.add("error");
+            outputEl.textContent += (outputEl.textContent ? "\n" : "") + lessonText("Қате: ", "Ошибка: ") + String(error);
+        } finally {
+            runBtn.disabled = false;
+            runBtn.textContent = runLabel;
+        }
+    }
+
+    runBtn.addEventListener("click", runCode);
+
+    clearBtn.addEventListener("click", function () {
+        outputEl.className = "";
+        outputEl.textContent = lessonText("Нәтиже осында шығады...", "Здесь появится результат...");
+    });
+
+    codeEl.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            if (!runBtn.disabled) runCode();
+        }
+    });
+})();
+</script>
 {% endblock %}

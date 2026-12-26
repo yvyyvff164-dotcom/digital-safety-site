@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "_lesson_editor.html" import editor, solution with context %}
+
+{% block title %}Кітапханалар және import — Python оқу сайты{% endblock %}
+
+{% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Кітапханалар және import</h1>
+    <p class="course-objective">Дайын құралдарды бағдарламаға қосып үйренесіз: кездейсоқ сан аласыз, түбір есептейсіз және күндермен жұмыс істейсіз.</p>
+</header>
+<section aria-labelledby="modules-how">
+    <h2 id="modules-how">Модульді қалай қосамыз</h2>
+    <p>Модуль — басқа адамдар жазып қойған функциялар жинағы. Оны файлдың басында <code>import</code> командасымен қосады. Содан кейін функцияны модуль аты мен нүкте арқылы шақырады.</p>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3><code>random</code> — кездейсоқтық</h3>
+            <pre class="course-code"><code>import random
+
+print(random.randint(1, 6))
+print(random.choice(["бүркіт", "цифр"]))</code></pre>
+            <p><code>randint(1, 6)</code> 1 мен 6-ны қоса алғандағы бүтін санды береді. <code>choice()</code> тізімнен бір элемент таңдайды.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>math</code> — математика</h3>
+            <pre class="course-code"><code>import math
+
+print(math.sqrt(16))   # 4.0
+print(math.ceil(2.1))  # 3
+print(math.pi)</code></pre>
+            <p><code>ceil()</code> жоғары қарай, <code>floor()</code> төмен қарай дөңгелектейді.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>datetime</code> — күндер</h3>
+            <pre class="course-code"><code>from datetime import date
+
+start = date(2026, 9, 1)
+end = date(2026, 9, 11)
+print((end - start).days)  # 10</code></pre>
+            <p>Бір күннен екіншісін алып тастап, арасында қанша күн барын білуге болады.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>from … import</code></h3>
+            <pre class="course-code"><code>from math import sqrt
+
+print(sqrt(25))  # 5.0</code></pre>
+            <p>Модульден тек бір функцияны аласыз. Сонда модуль атын жазбай-ақ шақырасыз.</p>
+        </div>
+    </div>
+</section>
+<section class="course-practice" aria-labelledby="modules-practice">
+    <h2 id="modules-practice">Сүйек лақтыратын бағдарлама жазыңыз</h2>
+    <ol>
+        <li>Кодты бірнеше рет іске қосыңыз. Нәтиже неге әр жолы өзгереді?</li>
+        <li>Екінші сүйек қосып, екеуінің қосындысын шығарыңыз.</li>
+        <li>Циклмен сүйекті 100 рет лақтырып, алты неше рет түскенін санаңыз. Әдетте нәтиже 17-ге жақын болады, бірақ дәл келмеуі мүмкін.</li>
+    </ol>
+{% set starter %}{% raw %}import random
+
+first = random.randint(1, 6)
+print("Сүйек:", first)
+
+# Екінші сүйекті осында қосыңыз.
+{% endraw %}{% endset %}
+{{ editor(starter, 14) }}
+{% set answer %}{% raw %}import random
+
+first = random.randint(1, 6)
+second = random.randint(1, 6)
+print("Қосынды:", first + second)
+
+sixes = 0
+for i in range(100):
+    if random.randint(1, 6) == 6:
+        sixes += 1
+
+print("Алты түсті:", sixes){% endraw %}{% endset %}
+{{ solution(answer) }}
+</section>
+{% endblock %}
+
+{% block lesson_scripts %}
+<script src="{{ url_for('static', filename='lesson-runner.js') }}"></script>
+{% endblock %}

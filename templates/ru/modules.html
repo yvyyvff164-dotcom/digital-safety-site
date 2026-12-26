@@ -1,0 +1,79 @@
+{% extends "modules.html" %}
+{% from "_lesson_editor.html" import editor, solution with context %}
+
+{% block title %}Библиотеки и import — Курс Python{% endblock %}
+
+{% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Библиотеки и import</h1>
+    <p class="course-objective">Вы научитесь подключать к программе готовые инструменты: получите случайное число, вычислите корень и поработаете с датами.</p>
+</header>
+<section aria-labelledby="modules-how">
+    <h2 id="modules-how">Как подключить модуль</h2>
+    <p>Модуль — это набор уже написанных функций. Его подключают командой <code>import</code> в начале программы, а затем вызывают функции через имя модуля и точку.</p>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3><code>random</code> — случайность</h3>
+            <pre class="course-code"><code>import random
+
+print(random.randint(1, 6))
+print(random.choice(["орёл", "решка"]))</code></pre>
+            <p><code>randint(1, 6)</code> возвращает целое число от 1 до 6 включительно. <code>choice()</code> выбирает один элемент списка.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>math</code> — математика</h3>
+            <pre class="course-code"><code>import math
+
+print(math.sqrt(16))   # 4.0
+print(math.ceil(2.1))  # 3
+print(math.pi)</code></pre>
+            <p><code>ceil()</code> округляет вверх, а <code>floor()</code> — вниз.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>datetime</code> — даты</h3>
+            <pre class="course-code"><code>from datetime import date
+
+start = date(2026, 9, 1)
+end = date(2026, 9, 11)
+print((end - start).days)  # 10</code></pre>
+            <p>Из одной даты можно вычесть другую и узнать, сколько дней между ними.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>from … import</code></h3>
+            <pre class="course-code"><code>from math import sqrt
+
+print(sqrt(25))  # 5.0</code></pre>
+            <p>Так вы берёте из модуля одну функцию и вызываете её без имени модуля.</p>
+        </div>
+    </div>
+</section>
+<section class="course-practice" aria-labelledby="modules-practice">
+    <h2 id="modules-practice">Напишите программу, которая бросает кубики</h2>
+    <ol>
+        <li>Запустите код несколько раз. Почему результат меняется?</li>
+        <li>Добавьте второй кубик и выведите сумму двух бросков.</li>
+        <li>Бросьте кубик 100 раз в цикле и посчитайте, сколько раз выпала шестёрка. Обычно получается около 17, но точного ответа нет.</li>
+    </ol>
+{% set starter %}{% raw %}import random
+
+first = random.randint(1, 6)
+print("Кубик:", first)
+
+# Добавьте здесь второй кубик.
+{% endraw %}{% endset %}
+{{ editor(starter, 14) }}
+{% set answer %}{% raw %}import random
+
+first = random.randint(1, 6)
+second = random.randint(1, 6)
+print("Сумма:", first + second)
+
+sixes = 0
+for i in range(100):
+    if random.randint(1, 6) == 6:
+        sixes += 1
+
+print("Шестёрок:", sixes){% endraw %}{% endset %}
+{{ solution(answer) }}
+</section>
+{% endblock %}

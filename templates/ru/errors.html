@@ -1,0 +1,76 @@
+{% extends "errors.html" %}
+{% from "_lesson_editor.html" import editor, solution with context %}
+
+{% block title %}Обработка ошибок — Курс Python{% endblock %}
+
+{% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Обработка ошибок</h1>
+    <p class="course-objective">Вы напишете программу, которая не останавливается из-за ошибки: если вместо числа введут слово, она покажет понятное сообщение.</p>
+</header>
+<section aria-labelledby="errors-how">
+    <h2 id="errors-how">Как работают try и except</h2>
+    <p>Код, в котором возможна ошибка, поместите в блок <code>try</code>. Если она случится, Python пропустит оставшиеся строки блока и перейдёт к <code>except</code>. Если ошибки нет, блок <code>except</code> не выполнится.</p>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3>Поймать ошибку</h3>
+            <pre class="course-code"><code>try:
+    number = int("десять")
+    print(number)
+except ValueError:
+    print("Это не число")</code></pre>
+            <p><code>int()</code> не может превратить слово в число, поэтому возникает <code>ValueError</code>.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Несколько видов ошибок</h3>
+            <pre class="course-code"><code>try:
+    print(10 / int("0"))
+except ValueError:
+    print("Это не число")
+except ZeroDivisionError:
+    print("На ноль делить нельзя")</code></pre>
+            <p>Python выберет первый подходящий блок <code>except</code>.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>else</code> и <code>finally</code></h3>
+            <pre class="course-code"><code>try:
+    number = int("7")
+except ValueError:
+    print("Это не число")
+else:
+    print(number * 2)  # 14
+finally:
+    print("Готово")</code></pre>
+            <p><code>else</code> выполняется, только если ошибки не было, а <code>finally</code> — всегда.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Указывайте вид ошибки</h3>
+            <pre class="course-code"><code>try:
+    print(ages["Алия"])
+except NameError as error:
+    print(error)</code></pre>
+            <p>Пустой <code>except:</code> скрывает любые ошибки, даже опечатку в имени переменной. Поэтому лучше называть конкретный вид.</p>
+        </div>
+    </div>
+</section>
+<section class="course-practice" aria-labelledby="errors-practice">
+    <h2 id="errors-practice">Калькулятор, который не боится ошибок</h2>
+    <ol>
+        <li>Запустите код и введите <code>5</code>. Затем запустите ещё раз и введите слово. Какая ошибка появилась?</li>
+        <li>Поместите код в <code>try</code> и <code>except ValueError</code> и выведите понятное сообщение.</li>
+        <li>Введите <code>0</code>. Добавьте второй <code>except</code> для деления на ноль.</li>
+    </ol>
+{% set starter %}{% raw %}number = int(input("На сколько разделить 100? "))
+print("Результат:", 100 / number)
+{% endraw %}{% endset %}
+{{ editor(starter, 14) }}
+{% set answer %}{% raw %}try:
+    number = int(input("На сколько разделить 100? "))
+    print("Результат:", 100 / number)
+except ValueError:
+    print("Введите число цифрами.")
+except ZeroDivisionError:
+    print("На ноль делить нельзя."){% endraw %}{% endset %}
+{{ solution(answer) }}
+</section>
+{% endblock %}

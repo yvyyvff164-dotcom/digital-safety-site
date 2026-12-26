@@ -1,0 +1,22 @@
+{% macro editor(starter, rows=14) -%}
+<label class="course-output-label" for="code">{{ text('Python коды', 'Код Python') }}</label>
+<div class="editor-container">
+    <textarea id="code" rows="{{ rows }}" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-keys">
+{{ starter }}</textarea>
+</div>
+<div class="btn-row">
+    <button class="btn-run" id="run-btn" type="button">{{ text('Кодты іске қосу', 'Запустить код') }}</button>
+    <button class="btn-clear" id="clear-btn" type="button">{{ text('Нәтижені тазалау', 'Очистить результат') }}</button>
+    <button class="btn-clear" id="restore-btn" type="button">{{ text('Бастапқы кодты қайтару', 'Восстановить исходный код') }}</button>
+</div>
+<p class="hint" id="editor-keys">{{ text('Ctrl немесе ⌘ + Enter — орындау. Tab — төрт бос орын. Редактордан шығу үшін Esc, содан кейін Tab басыңыз.', 'Ctrl + Enter или ⌘ + Enter — запуск. Tab — отступ в четыре пробела. Чтобы выйти из редактора, нажмите Esc, затем Tab.') }}</p>
+<p class="course-output-label" id="editor-output-label">{{ text('Нәтиже', 'Результат') }}</p>
+<pre id="output" role="status" aria-labelledby="editor-output-label">{{ text('Кодты іске қосқан соң нәтиже осында шығады.', 'Результат появится после запуска кода.') }}</pre>
+{%- endmacro %}
+
+{% macro solution(code) -%}
+<details class="course-media">
+    <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> {{ text('Мүмкін шешімді көру', 'Посмотреть вариант решения') }}</summary>
+    <pre class="course-code"><code>{{ code }}</code></pre>
+</details>
+{%- endmacro %}

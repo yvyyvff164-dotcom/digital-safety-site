@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ text('Бет табылмады — Python оқу сайты', 'Страница не найдена — Курс Python') }}{% endblock %}
+{% block content %}
+<section class="not-found">
+    <h1>{{ text('Мұндай бет жоқ', 'Такой страницы нет') }}</h1>
+    <p>{{ text('Сілтеме ескірген немесе мекенжайда қате бар.', 'Ссылка устарела, или в адресе опечатка.') }}</p>
+    <pre class="course-code"><code>pages["{{ request.path }}"]
+KeyError: 404</code></pre>
+    <a class="btn-primary-action" href="{{ url_for('home') }}">{{ text('Сабақтарға өту', 'Перейти к урокам') }}</a>
+</section>
+{% endblock %}

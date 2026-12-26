@@ -1,0 +1,73 @@
+{% extends "dictionaries.html" %}
+{% from "_lesson_editor.html" import editor, solution with context %}
+
+{% block title %}Словари — Курс Python{% endblock %}
+
+{% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Словари</h1>
+    <p class="course-objective">Вы научитесь хранить значения по имени, а не по номеру: создадите словарь, прочитаете и измените значения, а затем переберёте все пары в цикле.</p>
+</header>
+<section aria-labelledby="dictionaries-how">
+    <h2 id="dictionaries-how">Ключ и значение</h2>
+    <p>Словарь (<code>dict</code>) хранит пары: ключ и его значение. Как в телефонной книге: по имени сразу находите номер. Пары записывают в фигурных скобках, между ключом и значением ставят двоеточие.</p>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3>Прочитать значение</h3>
+            <pre class="course-code"><code>ages = {"Алия": 15, "Тимур": 17}
+print(ages["Алия"])         # 15
+print(ages.get("Дана", 0))  # 0</code></pre>
+            <p>Если ключа нет, квадратные скобки вызовут ошибку <code>KeyError</code>, а <code>get()</code> вернёт запасное значение.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Добавить и изменить</h3>
+            <pre class="course-code"><code>ages["Дана"] = 16   # новая пара
+ages["Алия"] = 18   # значение изменилось
+del ages["Тимур"]    # пара удалена</code></pre>
+            <p>Если такого ключа не было, появится новая пара. Если был, старое значение заменится.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Перебрать все пары</h3>
+            <pre class="course-code"><code>for name, age in ages.items():
+    print(name, age)</code></pre>
+            <p><code>items()</code> на каждом шаге даёт сразу ключ и значение.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3>Проверить, есть ли ключ</h3>
+            <pre class="course-code"><code>if "Алия" in ages:
+    print("Нашли")</code></pre>
+            <p><code>in</code> ищет среди ключей, а не среди значений.</p>
+        </div>
+    </div>
+</section>
+<section class="course-practice" aria-labelledby="dictionaries-practice">
+    <h2 id="dictionaries-practice">Посчитайте покупки в магазине</h2>
+    <ol>
+        <li>Запустите код и посмотрите, как выводятся пары из словаря <code>prices</code>.</li>
+        <li>Добавьте ключ <code>"чай"</code> со значением 450 и измените цену <code>"хлеб"</code> на 200.</li>
+        <li>Посчитайте стоимость товаров из списка <code>cart</code>. Для товара, которого нет в словаре, возьмите 0 через <code>get()</code>. Должно получиться <code>1050</code>.</li>
+    </ol>
+{% set starter %}{% raw %}prices = {"хлеб": 180, "молоко": 400}
+
+for name, price in prices.items():
+    print(name, "-", price)
+
+cart = ["хлеб", "молоко", "чай", "соль"]
+total = 0
+
+# Посчитайте здесь общую стоимость товаров.
+{% endraw %}{% endset %}
+{{ editor(starter, 16) }}
+{% set answer %}{% raw %}prices = {"хлеб": 180, "молоко": 400}
+prices["чай"] = 450
+prices["хлеб"] = 200
+
+cart = ["хлеб", "молоко", "чай", "соль"]
+total = 0
+for name in cart:
+    total += prices.get(name, 0)
+
+print(total)  # 1050{% endraw %}{% endset %}
+{{ solution(answer) }}
+</section>
+{% endblock %}

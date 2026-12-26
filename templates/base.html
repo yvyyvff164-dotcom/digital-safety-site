@@ -1,463 +1,265 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="{{ language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Python оқу сайты{% endblock %}</title>
-    
-    <!-- Прямой путь к стилям для стабильной работы дизайна на Vercel -->
-    <link rel="stylesheet" href="/static/style.css">
-    
-    <style>
-        /* ==========================================
-           CSS Айнымалылары мен Базалық Баптаулар
-        ========================================== */
-        :root {
-            --primary: #3b82f6;
-            --primary-dark: #1d4ed8;
-            --primary-2: #8b5cf6;
-            --sidebar-bg: #1e293b;
-            --sidebar-hover: #334155;
-            --sidebar-active: #2563eb;
-            --bg-main: #f8fafc;
-            --bg-soft: #f1f5f9;
-            --surface-strong: #ffffff;
-            --text-main: #0f172a;
-            --text-light: #64748b;
-            --border: #e2e8f0;
-            --success: #22c55e;
-            --radius-md: 12px;
-            --radius-sm: 8px;
-            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
-            --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
-
-        /* ==========================================
-           Плавный & Анимированный Sidebar (Сайдбар)
-        ========================================== */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 280px;
-            height: 100vh;
-            background: var(--sidebar-bg);
-            color: #ffffff;
-            z-index: 1000;
-            box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
-            transition: var(--transition-smooth);
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            padding-top: 70px;
-        }
-
-        /* Сайдбар жабылғанда солға сырғу анимациясы */
-        .sidebar.closed {
-            transform: translateX(-100%);
-            box-shadow: none;
-        }
-
-        .sidebar h3 {
-            padding: 0 24px 15px 24px;
-            margin: 0;
-            font-size: 1.25rem;
-            color: #38bdf8;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .sidebar ul {
-            list-style: none;
-            padding: 15px 12px;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .sidebar ul li a {
-            display: flex;
-            align-items: center;
-            padding: 12px 16px;
-            color: #94a3b8;
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            font-size: 15px;
-            font-weight: 500;
-            transition: var(--transition-smooth);
-            position: relative;
-        }
-
-        /* Меню элементтеріне меңзерді апарғандағы анимация */
-        .sidebar ul li a:hover {
-            color: #ffffff;
-            background: var(--sidebar-hover);
-            transform: translateX(6px);
-        }
-
-        /* Белсенді сілтеме стильдері */
-        .sidebar ul li a.active {
-            background: var(--sidebar-active);
-            color: #ffffff;
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-
-        /* ==========================================
-           Контент Аймағының Анимациясы
-        ========================================== */
-        .container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .content {
-            flex: 1;
-            margin-left: 280px;
-            padding: 90px 40px 40px 40px;
-            transition: var(--transition-smooth);
-            max-width: calc(100% - 280px);
-        }
-
-        .content.full {
-            margin-left: 0;
-            max-width: 100%;
-        }
-
-        /* Мобильді экрандарға арналған оверлей */
-        .sidebar-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(4px);
-            z-index: 999;
-            opacity: 0;
-            pointer-events: none;
-            transition: var(--transition-smooth);
-        }
-
-        .sidebar-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* ==========================================
-           Батырмалар мен AI Чат Терезесі
-        ========================================== */
-        .menu-toggle {
-            position: fixed;
-            top: 15px;
-            left: 20px;
-            z-index: 1001;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: var(--radius-sm);
-            padding: 10px 14px;
-            font-size: 20px;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
-            transition: var(--transition-smooth);
-        }
-
-        .menu-toggle:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-        }
-
-        #ai-toggle-btn {
-            position: fixed;
-            top: 15px;
-            right: 20px;
-            z-index: 1001;
-            background: linear-gradient(135deg, var(--primary), var(--primary-2));
-            color: white;
-            border: none;
-            border-radius: var(--radius-sm);
-            padding: 10px 18px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
-            transition: var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        #ai-toggle-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
-        }
-
-        #ai-chat-window {
-            position: fixed;
-            top: 75px;
-            right: 20px;
-            width: 360px;
-            height: 520px;
-            background: var(--surface-strong);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-lg);
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            transition: var(--transition-smooth);
-            transform-origin: top right;
-        }
-
-        #ai-chat-window.hidden {
-            opacity: 0;
-            transform: scale(0.9) translateY(-20px);
-            pointer-events: none;
-        }
-
-        #ai-chat-header {
-            background: var(--sidebar-bg);
-            color: white;
-            padding: 14px 18px;
-            font-weight: bold;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        #ai-chat-messages {
-            flex: 1;
-            padding: 15px;
-            overflow-y: auto;
-            background: var(--bg-soft);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        #ai-chat-input-area {
-            display: flex;
-            padding: 12px;
-            background: var(--surface-strong);
-            border-top: 1px solid var(--border);
-            gap: 8px;
-        }
-
-        #ai-user-input {
-            flex: 1;
-            padding: 10px 14px;
-            background: var(--bg-main);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            color: var(--text-main);
-            font-size: 14px;
-            outline: none;
-            transition: var(--transition-smooth);
-        }
-
-        #ai-user-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-        }
-
-        #ai-send-btn {
-            background: var(--success);
-            color: white;
-            border: none;
-            border-radius: var(--radius-sm);
-            padding: 10px 16px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: var(--transition-smooth);
-        }
-
-        #ai-send-btn:hover {
-            background: #16a34a;
-            transform: scale(1.05);
-        }
-
-        /* Адаптив дизайн (Мобильді экрандар) */
-        @media (max-width: 768px) {
-            .sidebar {
-                transform: translateX(-100%);
-            }
-            .sidebar.open {
-                transform: translateX(0);
-            }
-            .content {
-                margin-left: 0;
-                max-width: 100%;
-                padding: 80px 20px 20px 20px;
-            }
-            #ai-chat-window {
-                width: calc(100vw - 40px);
-                right: 20px;
-                left: 20px;
-            }
-        }
-    </style>
+    <meta name="theme-color" content="#edf3f1">
+    <title>{% block title %}{{ text('Python оқу сайты', 'Курс Python') }}{% endblock %}</title>
+    <script src="{{ url_for('static', filename='course-language.js') }}"></script>
+    <script src="{{ url_for('static', filename='course-rewards.js') }}"></script>
+    <script src="{{ url_for('static', filename='course-theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='course-theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='lesson-themes.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='course-library.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='course-skins.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='arcade-navigation.css') }}">
+    <script defer src="{{ url_for('static', filename='course-library.js') }}"></script>
+    {% if request.endpoint not in ('home', 'practice', 'daily', 'games', 'mini_game', 'profile') %}
+    <script src="{{ url_for('static', filename='python-runtime.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='matrix-effect.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='editor-drafts.css') }}">
+    <script defer src="{{ url_for('static', filename='editor-drafts.js') }}"></script>
+    {% endif %}
+    {% block page_assets %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='studio-type.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='studio.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='studio-pages.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='studio-skins.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='ai-helper.css') }}">
+    <script defer src="{{ url_for('static', filename='code-editor.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='ai-helper.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='studio.js') }}"></script>
 </head>
-<body>
 
-    <!-- Меню ашу/жабу батырмасы -->
-    <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Менюді ашу">☰</button>
+{% set current = namespace(level_number=0, lesson_number=0, level=None) %}
+{% for level in levels %}
+    {% set level_number = loop.index %}
+    {% for lesson in level.lessons %}
+        {% if request.path == lesson.url %}
+            {% set current.level_number = level_number %}
+            {% set current.lesson_number = loop.index %}
+            {% set current.level = level %}
+        {% endif %}
+    {% endfor %}
+{% endfor %}
 
-    <!-- ИИ Көмекші батырмасы -->
-    <button id="ai-toggle-btn" onclick="toggleAIChat()">🤖 AI Көмекші</button>
+{% from "_studio_ui.html" import icon with context %}
+<body data-section="{{ request.endpoint }}" class="studio {% block body_class %}{% endblock %}{% if current.level %} course-lesson{% endif %}">
+    <div class="course-ambient studio-atmosphere" aria-hidden="true"><span class="sky-light"></span><span class="sky-texture"></span></div>
+    {% include "_studio_navigation.html" %}
 
-    <!-- Мобильді Оверлей -->
-    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
-
-    <!-- ИИ Чат терезесі -->
-    <div id="ai-chat-window" class="hidden">
+    <section id="ai-chat-window" aria-labelledby="ai-chat-title" hidden>
         <div id="ai-chat-header">
-            <span>🐍 Python AI Көмекші</span>
-            <span onclick="toggleAIChat()" style="cursor:pointer; color: var(--text-light); font-size: 18px;">✖</span>
+            <span id="ai-chat-title">{{ icon('stars') }} {{ text('Python көмекшісі', 'Помощник по Python') }}</span>
+            <button type="button" id="ai-clear-btn" hidden>{{ text('Тазалау', 'Очистить') }}</button>
+            <button type="button" id="ai-close-btn" aria-label="{{ text('Көмекшіні жабу', 'Закрыть помощника') }}">{{ icon('x-lg') }}</button>
         </div>
-        <div id="ai-chat-messages">
-            <div style="background: var(--primary); color: white; padding: 10px 14px; border-radius: 14px 14px 14px 0; max-width: 85%; align-self: flex-start; font-size: 14px; box-shadow: var(--shadow-sm);">
-                Сәлем! Python бойынша сұрағың болса, қоя бер! 🚀
-            </div>
-        </div>
-        <div id="ai-chat-input-area">
-            <input type="text" id="ai-user-input" placeholder="Сұрағыңызды жазыңыз..." onkeypress="handleAIKeyPress(event)">
-            <button id="ai-send-btn" onclick="sendAIMessage()">▶</button>
-        </div>
-    </div>
+        <div id="ai-chat-messages" role="log" aria-label="{{ text('Хабарламалар', 'Сообщения') }}"></div>
+        <form id="ai-chat-input-area">
+            <textarea id="ai-user-input" rows="1" maxlength="3000" placeholder="{{ text('Сұрағыңызды жазыңыз', 'Введите вопрос') }}" aria-label="{{ text('Python бойынша сұрақ', 'Вопрос о Python') }}" autocomplete="off"></textarea>
+            <button id="ai-send-btn" type="submit">{{ icon('send') }} {{ text('Жіберу', 'Отправить') }}</button>
+        </form>
+    </section>
 
     <div class="container">
-        <!-- Сайдбар навигациясы -->
+        {% if current.level %}
+        <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
         <aside class="sidebar" id="sidebar">
-            <h3>🐍 Python Курсы</h3>
-            <ul>
-                <li><a href="/" id="menu-home">Python деген не?</a></li>
-                <li><a href="/print" id="menu-print">🖨 Print командасы</a></li>
-                <li><a href="/variables" id="menu-variables">📦 Айнымалылар</a></li>
-                <li><a href="/conditions" id="menu-conditions">🔀 Шарттар</a></li>
-                <li><a href="/loops" id="menu-loops">🔁 Циклдер</a></li>
-                <li><a href="/functions" id="menu-functions">🧩 Функциялар</a></li>
-                <li><a href="/custom-functions" id="menu-custom-functions">🛠️ Өз функцияларың (def)</a></li>
-                <li><a href="/sorting" id="menu-sorting">📊 Сұрыптау</a></li>
-                <li><a href="/arrays1" id="menu-arrays1">📉 Бірөлшемді массив</a></li>
-                <li><a href="/arrays2" id="menu-arrays2">🧩 Екіөлшемді массив</a></li>
-                <li><a href="/add_remove" id="menu-add-remove">➕ Элемент қосу/жою</a></li>
-				<li><a href="/strings" id="menu-strings">📝 Мәтіндік жолдар</a></li>
-				<li><a href="/formatting">✨ Форматтау (f-strings)</a></li>
-            </ul>
+            <nav aria-labelledby="course-sidebar-title">
+                <h2 id="course-sidebar-title">{{ text('Курс мазмұны', 'Содержание курса') }}</h2>
+                <div class="course-progress" hidden>
+                    <span id="course-progress-text"></span>
+                    <progress id="course-progress" value="0" aria-labelledby="course-progress-text"></progress>
+                </div>
+                <a class="library-trainer-link" href="{{ url_for('practice') }}">{{ text('Python жаттықтырғышы', 'Тренажёр Python') }} {{ icon('terminal') }}</a>
+                <div class="sidebar-levels">
+                    {% for level in levels %}
+                    {% set level_number = loop.index %}
+                    <details class="s-level" style="--level-hue: {{ level.color }}"{% if level_number == current.level_number %} open{% endif %}>
+                        <summary>
+                            <span data-float-icon class="s-level-index">{{ level_number }}</span>
+                            <span>{{ level.short }}</span>
+                            <span data-float-icon class="s-arrow" aria-hidden="true">▸</span>
+                        </summary>
+                        <ul class="lesson-list">
+                            {% for lesson in level.lessons %}
+                            <li>
+                                <a href="{{ lesson.url }}"{% if lesson.url == request.path %} class="active" aria-current="page"{% endif %}>
+                                    <span class="s-num" aria-hidden="true">{{ level_number }}.{{ loop.index }}</span>
+                                    {{ lesson.title }}
+                                    <span class="s-done" data-float-icon aria-hidden="true">✓</span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                    {% endfor %}
+                </div>
+            </nav>
         </aside>
+        {% endif %}
 
-        <!-- Негізгі контент аймағы -->
-        <main class="content" id="content-area">
-            {% block content %}
-            <!-- Сюда Flask будет автоматически подставлять код ваших уроков -->
-            {% endblock %}
+        <main class="content" id="content-area" tabindex="-1">
+            <div class="content-inner">
+                {% if current.level %}
+                <div class="lesson-location">
+                <nav class="course-breadcrumb" aria-label="{{ text('Сабақтың курстағы орны', 'Место урока в курсе') }}">
+                    <a href="{{ url_for('home') }}#levels">Курс</a><span data-float-icon aria-hidden="true">›</span>
+                    <span>{{ current.level.title }}</span><span data-float-icon aria-hidden="true">›</span>
+                    <span>{% if language == 'ru' %}Урок {{ current.level_number }}.{{ current.lesson_number }}{% else %}{{ current.level_number }}.{{ current.lesson_number }}-сабақ{% endif %}</span>
+                </nav>
+                <button type="button" id="lesson-bookmark" aria-pressed="false" hidden>
+                    <span data-float-icon class="bookmark-symbol" aria-hidden="true">☆</span> <span class="bookmark-label">{{ text('Сақтау', 'Сохранить') }}</span>
+                </button>
+                <span class="library-status" id="bookmark-feedback" role="status"></span>
+                </div>
+                {% endif %}
+                {% block content %}{% endblock %}
+            </div>
         </main>
     </div>
 
-    <!-- СКРИПТТЕР: Интерактивті қызмет -->
+    <div id="reward-toast" role="status" aria-live="polite"></div>
+    {% if current.level %}
+        {% include "_python_errors.html" %}
+    {% endif %}
+    {% block lesson_scripts %}{% endblock %}
     <script>
-        // Ағымдағы бетті танып, меню сілтемесін белсенді (active) ету
-        document.addEventListener("DOMContentLoaded", () => {
-            const currentPath = window.location.pathname;
-            const menuLinks = document.querySelectorAll('.sidebar ul li a');
-            menuLinks.forEach(link => {
-                if (link.getAttribute('href') === currentPath) {
-                    link.classList.add('active');
-                }
-            });
+    (() => {
+        const main = document.getElementById('content-area');
+        const sidebar = document.getElementById('sidebar');
+        const navButton = document.getElementById('course-nav-toggle');
+        const overlay = document.getElementById('sidebar-overlay');
+        const mobileNav = window.matchMedia('(max-width: 900px)');
+
+        function setSidebar(open, focus = false) {
+            const drawer = mobileNav.matches;
+            sidebar.classList.toggle('open', drawer && open);
+            sidebar.classList.toggle('closed', !drawer && !open);
+            overlay.classList.toggle('active', drawer && open);
+            main.classList.toggle('full', !drawer && !open);
+            sidebar.inert = !open;
+            main.inert = drawer && open;
+            navButton.setAttribute('aria-expanded', String(open));
+            if (focus) {
+                const target = open ? sidebar.querySelector('[aria-current="page"]') : navButton;
+                target.focus();
+            }
+        }
+
+        if (sidebar) {
+            setSidebar(!mobileNav.matches);
+            mobileNav.addEventListener('change', () => setSidebar(!mobileNav.matches));
+            navButton.addEventListener('click', () => setSidebar(sidebar.inert, mobileNav.matches));
+            overlay.addEventListener('click', () => setSidebar(false, true));
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || event.defaultPrevented) return;
+            if (sidebar && sidebar.classList.contains('open')) setSidebar(false, true);
         });
+    })();
+    </script>
 
-        // Сайдбарды плавный ашу/жабу логикасы
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const content = document.getElementById('content-area');
-            const overlay = document.getElementById('sidebar-overlay');
-            
-            // Экран өлшемін тексеру
-            if (window.innerWidth <= 768) {
-                sidebar.classList.toggle('open');
-                overlay.classList.toggle('active');
-            } else {
-                sidebar.classList.toggle('closed');
-                content.classList.toggle('full');
-            }
-        }
+    <script>
+    (() => {
+        const LEVELS = {{ levels|tojson }};
+        const KEY = 'pls_progress_v1';
+        let fallback = {done: {}, last: null};
 
-        // ИИ Чат терезесін ашу/жабу
-        function toggleAIChat() {
-            const chatWindow = document.getElementById('ai-chat-window');
-            chatWindow.classList.toggle('hidden');
-        }
-
-        // Enter пернесін басуды өңдеу
-        function handleAIKeyPress(event) {
-            if (event.key === 'Enter') {
-                sendAIMessage();
-            }
-        }
-
-        // ИИ-ге хабарлама жіберу және жауап алу
-        async function sendAIMessage() {
-            const inputElement = document.getElementById('ai-user-input');
-            const messageText = inputElement.value.trim();
-            if (!messageText) return;
-
-            const chatMessages = document.getElementById('ai-chat-messages');
-
-            // Пайдаланушы хабарламасы
-            const userDiv = document.createElement('div');
-            userDiv.style = "background: var(--surface-strong); color: var(--text-main); padding: 10px 14px; border-radius: 14px 14px 0 14px; max-width: 85%; align-self: flex-end; font-size: 14px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); word-wrap: break-word;";
-            userDiv.textContent = messageText;
-            chatMessages.appendChild(userDiv);
-            
-            inputElement.value = '';
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-
-            // Жауап күту индикаторы
-            const loadingDiv = document.createElement('div');
-            loadingDiv.style = "background: var(--primary); color: white; padding: 10px 14px; border-radius: 14px 14px 14px 0; max-width: 85%; align-self: flex-start; font-size: 14px; opacity: 0.8;";
-            loadingDiv.textContent = "Ойланып жатырмын... 🧠";
-            chatMessages.appendChild(loadingDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-
+        function load() {
             try {
-                const response = await fetch('/api/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: messageText })
-                });
-                
-                const data = await response.json();
-                chatMessages.removeChild(loadingDiv);
-
-                const aiDiv = document.createElement('div');
-                aiDiv.style = "background: var(--primary); color: white; padding: 10px 14px; border-radius: 14px 14px 14px 0; max-width: 85%; align-self: flex-start; font-size: 14px; box-shadow: var(--shadow-sm); word-wrap: break-word;";
-                aiDiv.textContent = data.response || "Қате орын алды.";
-                chatMessages.appendChild(aiDiv);
-            } catch (error) {
-                chatMessages.removeChild(loadingDiv);
-                const errorDiv = document.createElement('div');
-                errorDiv.style = "background: #ef4444; color: white; padding: 10px 14px; border-radius: 14px 14px 14px 0; max-width: 85%; align-self: flex-start; font-size: 14px;";
-                errorDiv.textContent = "Серверге қосылу мүмкін болмады. Қайталап көріңіз.";
-                chatMessages.appendChild(errorDiv);
-            }
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+                const value = JSON.parse(localStorage.getItem(KEY));
+                if (value && value.done && typeof value.done === 'object' && !Array.isArray(value.done)) {
+                    return value;
+                }
+            } catch {}
+            return fallback;
         }
+
+        function save(progress) {
+            fallback = progress;
+            try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch {}
+        }
+
+        window.PLS = {LEVELS, load};
+        const path = location.pathname.replace(/\/$/, '') || '/';
+        const lessons = LEVELS.flatMap(level => level.lessons);
+        const index = lessons.findIndex(lesson => lesson.url === path);
+        if (index === -1) return;
+        const progress = load();
+        progress.last = path;
+        save(progress);
+
+        const links = [...document.querySelectorAll('.sidebar .lesson-list a')];
+        const progressBar = document.getElementById('course-progress');
+        const progressText = document.getElementById('course-progress-text');
+        const footer = document.createElement('nav');
+        const finish = document.createElement('button');
+        footer.className = 'finish-box';
+        footer.setAttribute('aria-label', window.courseText("Сабақтар арасында өту", "Переход между уроками"));
+        finish.type = 'button';
+        finish.className = 'btn-finish';
+        footer.append(finish);
+
+        function footerIcon(glyph) {
+            const icon = document.createElement('span');
+            icon.dataset.floatIcon = '';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = glyph;
+            return icon;
+        }
+
+        function addLink(url, label, className, title) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.className = className;
+            if (className === 'btn-prev') link.append(footerIcon('←'), ' ' + label);
+            else link.append(label + ' ', footerIcon('→'));
+            if (title) link.title = title;
+            footer.append(link);
+        }
+
+        if (index > 0) {
+            const previous = lessons[index - 1];
+            addLink(previous.url, window.courseText("Алдыңғы сабақ", "Предыдущий урок"), 'btn-prev', previous.title);
+        }
+        if (index + 1 < lessons.length) {
+            const next = lessons[index + 1];
+            addLink(next.url, window.courseText("Келесі сабақ", "Следующий урок"), 'btn-next', next.title);
+        } else {
+            addLink('/#levels', window.courseText("Сабақтар тізімі", "Список уроков"), 'btn-next');
+        }
+
+        function renderCompletion(state) {
+            const done = Boolean(state.done[path]);
+            finish.textContent = done ? window.courseText(" Аяқталды", " Пройдено") : window.courseText("Сабақты аяқтадым", "Отметить как пройденный");
+            if (done) finish.prepend(footerIcon('✓'));
+            finish.classList.toggle('is-done', done);
+            finish.setAttribute('aria-pressed', String(done));
+            for (const link of links) link.classList.toggle('done', Boolean(state.done[link.getAttribute('href')]));
+            const count = lessons.filter(lesson => state.done[lesson.url]).length;
+            progressBar.max = lessons.length;
+            progressBar.value = count;
+            progressText.textContent = window.courseText(count + ' / ' + lessons.length + ' сабақ аяқталды', 'Пройдено ' + count + ' из ' + lessons.length);
+        }
+
+        finish.addEventListener('click', () => {
+            const recent = load();
+            if (recent.done[path]) delete recent.done[path];
+            else recent.done[path] = Date.now();
+            save(recent);
+            renderCompletion(recent);
+            window.CourseRewards.syncLessons(LEVELS, recent.done, true);
+        });
+        window.addEventListener('storage', event => {
+            if (event.key === KEY) renderCompletion(load());
+        });
+        renderCompletion(progress);
+        progressBar.parentElement.hidden = false;
+        document.querySelector('.content-inner').append(footer);
+    })();
     </script>
 </body>
 </html>

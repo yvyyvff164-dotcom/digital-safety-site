@@ -1,37 +1,209 @@
-<!DOCTYPE html>
-<html lang="kk">
-<head>
-    <meta charset="UTF-8">
-    <title>Python оқу сайты</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-<div class="container">
-    <aside class="sidebar">
-        <h3>Сабақтар</h3>
-        <ul>
-            <li><a href="/">Python деген не?</a></li>
-            <li><a href="/print">Print</a></li>
-            <li><a href="/variables">Айнымалылар</a></li>
-            <li><a href="/conditions">Шарттар</a></li>
-            <li><a href="/functions">Функциялар</a></li>
-            <li><a href="/custom-functions">Өз функцияларың (def)</a></li>
-            <li><a href="/loops">Циклдер</a></li>
-            <li><a href="/sorting">Сұрыптау</a></li>
-            <li><a href="/arrays1">Бірөлшемді массив</a></li>
-            <li><a href="/arrays2">Екіөлшемді массив</a></li>
-            <li><a href="/add_remove">Элемент қосу және жою</a></li>
-            <!-- Жаңадан қосылған Мәтіндік жолдар сабағы -->
-            <li><a href="/strings">📝 Мәтіндік жолдар</a></li>
-			<li><a href="/formatting">✨ Форматтау (f-strings)</a></li>
-        </ul>
-    </aside>
+{% block title %}{{ text('Python оқу сайты', 'Курс Python') }}{% endblock %}
+{% block body_class %}home{% endblock %}
 
-    <main class="content">
-        {% block content %}{% endblock %}
-    </main>
+{% block content %}
+{% from "_studio_ui.html" import icon with context %}
+
+
+{% set course = namespace(first=none, lessons=0) %}
+{% for level in levels %}
+  {% set course.lessons = course.lessons + (level.lessons | length) %}
+  {% if course.first is none and level.lessons %}
+    {% set course.first = level.lessons[0].url %}
+  {% endif %}
+{% endfor %}
+
+<section class="home-hero studio-hero" aria-labelledby="home-title">
+    <div class="studio-hero-copy">
+      <ul class="studio-facts" aria-label="{{ text('Курстың көлемі','Объём курса') }}">
+        <li>{{ icon('layers') }} {{ levels|length }} {{ text('деңгей','уровней') }}</li>
+        <li><a class="hero-lesson-count" href="#levels">{{ icon('book') }} {{ course.lessons }} {{ text('сабақ',lesson_word(course.lessons)) }}</a></li>
+      </ul>
+      <h1 id="home-title">{% if language == 'ru' %}Изучайте Python <span>на русском языке</span>{% else %}Python-ды <span>қазақ тілінде</span> үйреніңіз.{% endif %}</h1>
+      <p>{{ text('Алғашқы кодтан өз жобаңызға дейін. Python негіздерін оқып, мысалдарды браузерде іске қосыңыз және тапсырмаларды орындаңыз.', 'От первой строки кода до собственного проекта. Изучайте основы Python, запускайте примеры в браузере и решайте задачи.') }}</p>
+      <div class="home-hero-actions">
+        {% if course.first %}<a class="home-action home-action-primary" id="resume-link" href="{{ course.first }}">{{ icon('play-fill') }}<span id="home-primary-label">{{ text('Оқуды бастау','Начать обучение') }}</span></a>{% endif %}
+        <a class="home-action home-action-secondary" href="{{ url_for('practice') }}">{{ icon('terminal') }} {{ text('Жаттықтырғышты ашу','Открыть тренажёр') }}</a>
+      </div>
+    </div>
+    <div class="studio-exhibit" aria-hidden="true">
+      <div class="exhibit-orbit orbit-wide"></div><div class="exhibit-orbit orbit-near"></div>
+      <div class="exhibit-object"><img class="python-sculpture" src="{{ url_for('static', filename='python-sculpture.webp') }}" alt="" width="816" height="816" fetchpriority="high"></div>
+    </div>
+</section>
+
+<section class="home-resume" id="resume" aria-label="{{ text('Оқу барысы', 'Ваш прогресс') }}" hidden>
+  <div class="home-resume-text">
+    <span id="resume-caption">{{ text('Соңғы ашылған сабақ', 'Последний открытый урок') }}</span>
+    <b id="resume-title"></b>
+    <div class="home-resume-progress">
+      <progress id="total-bar" value="0" max="{{ course.lessons or 1 }}" aria-labelledby="total-text"></progress>
+      <small id="total-text"></small>
+    </div>
+  </div>
+</section>
+
+<div class="home-workbench">
+<section class="home-section" id="levels" aria-labelledby="home-levels-title">
+  <h2 id="home-levels-title">{{ text('Курс бағдарламасы', 'Программа курса') }}</h2>
+  <form class="library-filters" id="lesson-filters" role="search" aria-label="{{ text('Курстан сабақ іздеу', 'Поиск уроков по курсу') }}" hidden>
+    <label for="lesson-search">{{ text('Сабақты іздеу', 'Найти урок') }}
+      <input type="search" id="lesson-search" placeholder="{{ text('Мысалы, цикл немесе range', 'Например, цикл или range') }}" autocomplete="off" aria-controls="course-levels-list">
+    </label>
+    <label for="lesson-filter">{{ text('Көрсетілетін сабақтар', 'Показать уроки') }}
+      <select id="lesson-filter" aria-controls="course-levels-list">
+        <option value="all">{{ text('Барлық сабақ', 'Все уроки') }}</option>
+        <option value="saved">{{ text('Сақталған', 'Сохранённые') }}</option>
+        <option value="unfinished">{{ text('Аяқталмаған', 'Непройденные') }}</option>
+        <option value="done">{{ text('Аяқталған', 'Пройденные') }}</option>
+      </select>
+    </label>
+    <button id="library-reset" type="reset" hidden>{{ text('Сүзгіні тазарту', 'Сбросить фильтр') }}</button>
+  </form>
+  <p id="library-results" role="status" aria-live="polite"></p>
+  <div class="lv-card" id="course-levels-list">
+    {% for level in levels %}
+    {% set lvl = loop.index %}
+    <details class="lv" id="level-{{ lvl }}" data-level="{{ loop.index0 }}" style="--c: {{ level.color }}"{% if loop.first %} open{% endif %}>
+      <summary>
+        <span class="lv-icon" aria-hidden="true">{{ icon(['terminal','diagram-3','database','braces','boxes'][lvl-1] | default('book')) }}</span>
+        <span class="lv-text">
+          <span class="lv-title">{{ level.title }}</span>
+          <span class="lv-desc">{{ level.desc }}</span>
+        </span>
+        {% if level.lessons %}<span class="lv-prog" data-prog>{{ level.lessons | length }} {{ text('сабақ', lesson_word(level.lessons | length)) }}</span>{% endif %}
+        <span class="lv-arrow" aria-hidden="true">{{ icon('chevron-down') }}</span>
+      </summary>
+      {% if level.lessons %}
+      <ul class="lv-list">
+        {% for lesson in level.lessons %}
+        <li data-keywords="{{ lesson.keywords }}">
+          <a href="{{ lesson.url }}" data-url="{{ lesson.url }}">
+            <span class="lv-num">{{ lvl }}.{{ loop.index }}</span>
+            <span>{{ lesson.title }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="lv-soon">{{ text('Жақында қосылады', 'Скоро здесь появятся уроки') }}</p>
+      {% endif %}
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<aside class="home-side" aria-label="{{ text('Практика','Практика') }}">
+  <section class="home-arcade">
+    <div class="section-cap">{{ icon('controller') }}<h2><a href="{{ url_for('games') }}">{{ text('Шағын ойындар','Мини-игры') }}</a></h2></div>
+    <p>{{ text('Қатені түзетіңіз, кодты болжаңыз немесе бағдарлама құрастырыңыз.', 'Исправьте баг, предскажите вывод или соберите программу.') }}</p>
+    <div class="quick-games">
+    {% set game_icons = {'bugs':'bug','predict':'bullseye','build':'boxes','translate':'translate'} %}
+    {% for slug, entry in games.items() %}<a class="quick-game quick-{{ slug }}" href="{{ url_for('mini_game',game=slug) }}"><span class="quick-symbol">{{ icon(game_icons[slug]) }}</span><span>{{ entry[0] }}</span>{{ icon('play-fill') }}</a>{% endfor %}
+    </div>
+  </section>
+  <a class="home-daily-link studio-daily-link" href="{{ url_for('daily') }}"><span class="daily-symbol">{{ icon('calendar2-check') }}</span><span><strong>{{ text('Күндік тапсырмалар','Задания дня') }}</strong><small>{{ text('Бес деңгей. Дұрыс жауаптарға монеталар беріледі.', 'Пять уровней. За правильные ответы начисляются монеты.') }}</small></span></a>
+  <figure class="home-terminal" aria-labelledby="home-terminal-caption">
+    <figcaption class="home-terminal-header" id="home-terminal-caption">
+      <span class="home-terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>main.py</span>
+      <span class="home-terminal-lang">Python</span>
+    </figcaption>
+    <pre tabindex="0"><code class="home-terminal-code"><span class="c"># {{ text('Алғашқы бағдарлама', 'Первая программа') }}</span>
+<span class="k">def</span> <span class="f">{{ text('salem', 'greet') }}</span>({{ text('esim', 'name') }}):
+    <span class="k">return</span> <span class="s">f"{{ text('Сәлем,', 'Привет,') }} {{ text('{esim}', '{name}') }}!"</span>
+
+<span class="f">print</span>({{ text('salem', 'greet') }}(<span class="s">"{{ text('Әлем', 'мир') }}"</span>))</code></pre>
+    <div class="home-terminal-result"><span>{{ text('Нәтиже', 'Результат') }}</span><samp>{{ text('Сәлем, Әлем!', 'Привет, мир!') }}</samp></div>
+  </figure>
+</aside>
 </div>
+<details id="about" class="library-help">
+  <summary>{{ text('Оқу барысы қалай сақталады?', 'Как сохраняется прогресс?') }}</summary>
+  <p>{{ text('Аяқталған сабақтар, сақталған сабақтар және код нобайлары осы браузерде сақталады. Сабақты кейін қайталау үшін оның жоғарғы жағындағы «Сақтау» батырмасын басыңыз. Оны курс бағдарламасындағы «Сақталған» сүзгісі арқылы қайта табасыз.', 'Этот браузер хранит отметки о пройденных уроках, закладки и черновики кода. Чтобы вернуться к уроку позже, нажмите «Сохранить» вверху страницы. Потом выберите «Сохранённые» в программе курса.') }}</p>
+</details>
 
-</body>
-</html>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.PLS) return;
+  const { LEVELS, load } = window.PLS;
+  const levels = document.querySelectorAll(".lv[data-level]");
+  const defaultLabels = Array.from(levels, level => level.querySelector("[data-prog]")?.textContent);
+  const lessonLinks = document.querySelectorAll(".lv-list a[data-url]");
+  const resume = document.getElementById("resume");
+  const resumeTitle = document.getElementById("resume-title");
+  const resumeLink = document.getElementById("resume-link");
+  const progress = document.getElementById("total-bar");
+  const totalText = document.getElementById("total-text");
+
+  const label = document.getElementById("home-primary-label");
+  const caption = document.getElementById("resume-caption");
+  const ordered = LEVELS.flatMap((level, levelIndex) =>
+    level.lessons.map((lesson, lessonIndex) => ({...lesson, levelIndex, lessonIndex})));
+
+  function sync() {
+    const state = load();
+    const done = state.done || {};
+    let doneCount = 0;
+    let last = null;
+
+    LEVELS.forEach((level, levelIndex) => {
+      let levelDone = 0;
+      level.lessons.forEach((lesson, lessonIndex) => {
+        if (done[lesson.url]) levelDone++;
+        if (state.last === lesson.url) {
+          last = { ...lesson, levelIndex, lessonIndex };
+        }
+      });
+      doneCount += levelDone;
+      const badge = levels[levelIndex]?.querySelector("[data-prog]");
+      if (badge) {
+        badge.textContent = levelDone
+          ? window.courseText(levelDone + " / " + level.lessons.length + " аяқталды", "Пройдено " + levelDone + " из " + level.lessons.length)
+          : defaultLabels[levelIndex];
+      }
+    });
+
+    lessonLinks.forEach(link => {
+      link.classList.toggle("done", Boolean(done[link.dataset.url]));
+    });
+    progress.value = doneCount;
+    totalText.textContent = window.courseText(doneCount + " / " + progress.max + " сабақ аяқталды", "Пройдено " + doneCount + " из " + progress.max);
+    resume.hidden = !last;
+    if (!last) {
+      if (resumeLink && ordered.length) {
+        label.textContent = window.courseText("Оқуды бастау", "Начать обучение");
+        resumeLink.href = ordered[0].url;
+      }
+      return null;
+    }
+    if (doneCount === ordered.length) {
+      caption.textContent = window.courseText("Оқу барысы", "Ваш прогресс");
+      resumeTitle.textContent = window.courseText("Курсты аяқтадыңыз!", "Вы прошли весь курс!");
+      label.textContent = window.courseText("Сабақтарды қайталау", "Повторить уроки");
+      resumeLink.href = "#levels";
+      return levels[last.levelIndex];
+    }
+    const position = ordered.findIndex(lesson => lesson.url === last.url);
+    const upcoming = ordered.slice(position + 1).concat(ordered.slice(0, position));
+    const next = done[last.url] ? upcoming.find(lesson => !done[lesson.url]) : last;
+    caption.textContent = done[last.url] ? window.courseText("Келесі сабақ", "Следующий урок") : window.courseText("Соңғы ашылған сабақ", "Последний открытый урок");
+    resumeTitle.textContent = (next.levelIndex + 1) + "." + (next.lessonIndex + 1) + " " + next.title;
+    resumeLink.href = next.url;
+    label.textContent = window.courseText("Оқуды жалғастыру", "Продолжить обучение");
+    return levels[next.levelIndex];
+  }
+
+  const lastLevel = sync();
+  if (lastLevel) lastLevel.open = true;
+  window.addEventListener("storage", event => {
+    if (!event.key || event.key === "pls_progress_v1") sync();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) sync();
+  });
+});
+</script>
+{% endblock %}

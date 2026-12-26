@@ -1,170 +1,147 @@
 {% extends "base.html" %}
+
+{% block title %}Циклдер — Python оқу сайты{% endblock %}
+
 {% block content %}
+<header class="course-lesson-header">
+    <h1 class="lesson-title">Циклдер</h1>
+    <p class="course-objective">for және while арқылы әрекетті қайталаңыз. Сандар қатарын құрып, тізім элементтерін аралап, кері санақ жасайсыз.</p>
+</header>
+<section aria-labelledby="loops-how">
+    <h2 id="loops-how">Қайталауды қалай жазамыз?</h2>
+    <p>Цикл шегініспен жазылған код блогын қайталайды. <code>for</code> тізім немесе <code>range()</code> сияқты берілген мәндерді аралайды. <code>while</code> әр айналым алдында шартты тексереді.</p>
+    <div class="feature-grid">
+        <div class="feature-card course-example">
+            <h3><code>for</code> — мәндерді ретімен алу</h3>
+            <pre class="course-code"><code>for number in range(1, 4):
+    print(number)</code></pre>
+            <p><code>range(1, 4)</code> ретімен 1, 2, 3 мәндерін береді. Соңғы шек 4 бұл қатарға кірмейді.</p>
+        </div>
+        <div class="feature-card course-example">
+            <h3><code>while</code> — шарт ақиқат болғанша қайталау</h3>
+            <pre class="course-code"><code>number = 1
+while number &lt; 4:
+    print(number)
+    number += 1</code></pre>
+            <p><code>number</code> әр айналымда өседі. Ол 4 болғанда шарт жалған болып, цикл тоқтайды.</p>
+        </div>
+    </div>
+    <p>Екі мысал да сандарды жеке жолдарға шығарады. Әр циклдің бірінші жолы қос нүктемен аяқталады. <code>while</code> ішінде санды жаңартуды ұмытсаңыз, шарт ақиқат күйінде қалып, цикл тоқтамауы мүмкін.</p>
+</section>
+<section class="course-practice" aria-labelledby="loops-practice">
+    <h2 id="loops-practice">Сандарды шығарып, кері санаңыз</h2>
+    <ol>
+        <li>Бастапқы кодты іске қосыңыз. Кері санақ 0-ді неге шығармайтынын анықтаңыз.</li>
+        <li>Бірінші <code>for</code> циклін 2-ден 20-ға дейінгі жұп сандарды шығаратындай өзгертіңіз. <code>range()</code> үшінші параметрі ретінде <code>2</code> қадамын қолданыңыз.</li>
+        <li><code>while</code> циклінде 10-нан бастап 1-ге дейін кері санаңыз. Шарт пен санды азайтатын жолдың қалай жұмыс істейтінін түсіндіріңіз.</li>
+    </ol>
 
-<h1>🔁 Циклдер (for, while)</h1>
+        <label class="course-output-label" for="code">Python коды</label>
+        <div class="editor-container">
+            <textarea id="code" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-shortcuts">print("Сандар:")
+for number in range(1, 6):
+    print(number)
 
-<div class="video-wrapper">
-    <iframe width="100%" height="360"
-    src="https://www.youtube.com/embed/6iF8Xb7Z3wQ"
-    allowfullscreen></iframe>
-</div>
-
-<p>
-    <b>Цикл</b> дегеніміз бір әрекетті бірнеше рет орындауға арналған код құрылымы.
-    Егер бір команданы немесе бірдей логиканы қайта-қайта жазу керек болса, онда цикл қолдану өте ыңғайлы.
-    Бұл кодты қысқартады, түсінікті етеді және көп есептерді автоматты түрде шешуге көмектеседі.
-</p>
-
-<p>
-    Мысалы, сен 1-ден 10-ға дейінгі сандарды экранға шығарғың келсе, әр санды жеке-жеке жазудың орнына цикл қолданасың.
-    Сол сияқты тізімдегі барлық элементтерді шығару, бірнеше рет есептеу жүргізу, шарт орындалғанша әрекет жасау сияқты жұмыстарда цикл өте пайдалы.
-</p>
-
-<p>
-    Python тілінде циклдердің негезігі екі түрі бар: <b>for</b> және <b>while</b>. Екеуінің мақсаты ұқсас болғанымен, қолданылу жағдайы әртүрлі.
-</p>
-
-<hr>
-
-<h2>📘 for циклі</h2>
-
-<p>
-    <b>for</b> циклі белгілі бір элементтер жиынын қайталап шығу үшін қолданылады.
-    Ол тізіммен, жолмен, range() функциясымен және басқа да iterable объектілермен жұмыс іштеді.
-</p>
-
-<p>
-    Егер қайталану саны алдын ала белгілі болса, көбіне <b>for</b> циклі қолданылады.
-    Мысалы, 5 рет орындау керек болса немесе тізімдегі барлық сөздерді шығару керек болса, бұл өте қолайлы әдіс.
-</p>
-
-<div class="feature-card" style="margin-top: 20px; border-left: 5px solid var(--primary);">
-    <h4>for циклінің құрылымы</h4>
-    <p style="margin-bottom: 0;">
-        <code>for айнымалы in элементтер:</code><br>
-        осы жолдан кейінгі кодтар шегініспен жазылады және әр элемент үшін бір рет орындалады.
-    </p>
-</div>
-
-<p style="margin-top: 20px;">
-    Мысалы, <code>range(1, 6)</code> дегеніміз 1-ден бастап 5-ке дейінгі сандар. Назар аудар: соңғы сан есепке алынбайды.
-</p>
-
-<div class="editor-container">
-    <textarea id="code" rows="18">
-print("for циклі мысалы:")
-for i in range(1, 6):
-    print("Сан:", i)
-
-print("\nТізіммен жұмыс:")
+print("Жемістер:")
 fruits = ["алма", "банан", "шие"]
-
 for fruit in fruits:
-    print("Жеміс:", fruit)
+    print(fruit)
 
-print("\nwhile циклі мысалы:")
-n = 1
-while n <= 5:
-    print("Қадам:", n)
-    n += 1
-    </textarea>
-</div>
+print("Кері санақ:")
+remaining = 3
+while remaining > 0:
+    print(remaining)
+    remaining -= 1
+</textarea>
+        </div>
+        <div class="btn-row">
+            <button class="btn-run" id="run-btn" type="button">Кодты іске қосу</button>
+            <button class="btn-clear" id="clear-btn" type="button">Нәтижені тазарту</button>
+        </div>
+        <p class="hint" id="editor-shortcuts"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> — іске қосу. <kbd>Tab</kbd> — шегініс. Редактордан шығу үшін <kbd>Esc</kbd>, содан кейін <kbd>Tab</kbd> басыңыз.</p>
+        <p class="course-output-label" id="editor-result">Нәтиже</p>
+        <pre id="output" role="status" aria-labelledby="editor-result" aria-atomic="true">Нәтиже осында шығады.</pre>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Мүмкін шешімді көру</summary>
+        <pre class="course-code"><code>for number in range(2, 21, 2):
+    print(number)
 
-<button class="btn-run" onclick="runCode()">▶ Run Code</button>
+remaining = 10
+while remaining &gt; 0:
+    print(remaining)
+    remaining -= 1</code></pre>
+        <p>Бірінші нәтиже 2-ден басталып, 20-мен аяқталады. Екіншісі 10-нан 1-ге дейін кемиді. <code>remaining</code> 0 болғанда <code>while</code> шарты жалған.</p>
+    </details>
+</section>
+<section aria-labelledby="loops-more">
+    <h2 id="loops-more">Қосымша материалдар</h2>
+    <details class="course-media">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Бейнесабақты ашу</summary>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/6iF8Xb7Z3wQ" title="Python тіліндегі for және while циклдері" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </details>
+</section>
+{% endblock %}
 
-<div style="margin-top: 15px; color: var(--text-soft); font-size: 14px;">Нәтиже (Output):</div>
-<pre id="output">Нәтиже осында шығады...</pre>
+{% block lesson_scripts %}
+<script>
+(function () {
+    const lessonText = window.courseText;
+    const codeEl   = document.getElementById("code");
+    const outputEl = document.getElementById("output");
+    const runBtn   = document.getElementById("run-btn");
+    const clearBtn = document.getElementById("clear-btn");
 
-<hr>
+    const runLabel = runBtn.textContent;
 
-<h2>📗 while циклі</h2>
+    async function runCode() {
+        if (runBtn.disabled) return;
+        const program = codeEl.value;
 
-<p>
-    <b>while</b> циклі белгілі бір шарт <b>ақиқат</b> болып тұрғанша жұмыс іштеді.
-    Яғни, шарт тексеріледі, егер шарт дұрыс болса, циклдің ішіндеги код орындалады.
-    Шарт жалған болған кезде цикл тоқтайды.
-</p>
+        runBtn.disabled = true;
+        runBtn.textContent = lessonText("Іске қосылуда…", "Выполняется…");
+        outputEl.classList.remove("error");
+        outputEl.textContent = "";
 
-<p>
-    Бұл цикл көбінесе қайталану саны нақты белгісіз болған жағдайда қолданылады.
-    Мысалы, пайдаланушы дұрыс жауап бергенше сұрау, сан белгілі бір мәнге жеткенше есептеу немесе шарт өзгергенше әрекетті жалғастыру сияқты жағдайларда ыңғайлы.
-</p>
+        try {
+            await window.PythonRuntime.run(program, text => { outputEl.textContent += text; });
+            if (!outputEl.textContent) {
+                outputEl.textContent = lessonText("Код сәтті орындалды (экранға ештеңе шықпады).", "Код выполнен. Программа ничего не вывела.");
+            }
+        } catch (error) {
+            outputEl.classList.add("error");
+            outputEl.textContent += (outputEl.textContent ? "\n" : "") + lessonText("Қате: ", "Ошибка: ") + String(error);
+        } finally {
+            runBtn.disabled = false;
+            runBtn.textContent = runLabel;
+        }
+    }
 
-<div class="feature-card" style="margin-top: 20px; border-left: 5px solid var(--success);">
-    <h4>while циклінің құрылымы</h4>
-    <p style="margin-bottom: 0;">
-        <code>while шарт:</code><br>
-        шарт ақиқат болғанша, ішіндегі код орындала береді.
-    </p>
-</div>
+    runBtn.addEventListener("click", runCode);
 
-<p style="margin-top: 20px;">
-    Мысалы, <code>n &lt;= 5</code> шарты орындалып тұрғанша, программа 1, 2, 3, 4, 5 сандарын біртындеп шығара береді.
-</p>
+    clearBtn.addEventListener("click", function () {
+        outputEl.className = "";
+        outputEl.textContent = lessonText("Нәтиже осында шығады.", "Здесь появится результат.");
+    });
 
-<p>
-    <b>Маңызды:</b> while циклінде шарт өзгеріп отыруы керек. Егер шарт ешқашан жалғанға айналмаса, цикл тоқтамайды. Мұндай цикл <b>шексіз цикл</b> деп аталады.
-</p>
-
-<hr>
-
-<h2>🔍 for және while айырмашылығы</h2>
-
-<table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; background: var(--surface); border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
-    <tr style="background: var(--sidebar-bg); color: white;">
-        <th style="padding: 14px; font-weight: 800; text-align: center;">Цикл түрі</th>
-        <th style="padding: 14px; font-weight: 800; text-align: left;">Қашан қолданылады?</th>
-        <th style="padding: 14px; font-weight: 800; text-align: left;">Мысал</th>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding: 12px; text-align: center;"><code>for</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Қайталау саны белгілі болғанда</td>
-        <td style="padding: 12px;"><code>for i in range(5)</code></td>
-    </tr>
-    <tr>
-        <td style="padding: 12px; text-align: center;"><code>while</code></td>
-        <td style="padding: 12px; color: var(--text-main);">Шарт орындалып тұрғанша</td>
-        <td style="padding: 12px;"><code>while n &lt; 10</code></td>
-    </tr>
-</table>
-
-<hr>
-
-<h2>💡 Интерактивті орта</h2>
-<p>
-    Бұл беттегі Python кодтары серверге жіберілмей-ақ, тікелей браузердің ішінде орындалады. Соның арқасында кодты өзгертіп, <b>Run Code</b> батырмасын басып, қателерді түзетіп, Python-ды компьютерге орнатпай-ақ тәжірибе жасай аласыз.
-</p>
-
-<hr>
-
-<h2>📊 Циклдер қай жерде қолданылады?</h2>
-<ul>
-    <li>Сандарды ретімен шығару және тізімдегі барлық элементтерді қарау үшін</li>
-    <li>Бір әрекетті бірнеше рет қайталап, күрделі математикалық есептеулер жүргізу үшін</li>
-    <li>Пайдаланушы жүйеге дұрыс құпия сөзді енгізгенше ақпаратты қайталап сұрау үшін</li>
-</ul>
-
-<hr>
-
-<h2>⚠️ Жиі кездесетін қателер</h2>
-<div class="feature-grid">
-    <div class="feature-card" style="border-left: 5px solid var(--danger); background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, var(--surface) 100%);">
-        <h4 style="color: var(--danger);">1. Қос нүкте ұмытып кету</h4>
-        <p style="margin-bottom: 0; color: var(--text-main);">Python-да <code>for</code> және <code>while</code> жолының соңына міндетті түрде <b>:</b> қойылады. Болмаса, синтаксистік қате шығады.</p>
-    </div>
-    <div class="feature-card" style="border-left: 5px solid var(--warning); background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, var(--surface) 100%);">
-        <h4 style="color: var(--warning);">2. Отступ (шегініс) қатесі</h4>
-        <p style="margin-bottom: 0; color: var(--text-main);">Циклдің ішіндегі код блогы міндетті түрде шегініспен (4 бос орын) жазылуы тиіс. Python шегініске өте сезімтал.</p>
-    </div>
-</div>
-
-<hr>
-
-<h2>🧠 Тәжірибелік тапсырмалар</h2>
-<p>Бекемдеу үшін Sandbox-та мына есептерді шығарып көр:</p>
-<ul>
-    <li><code>for</code> циклімен 1-ден 20-ға дейінгі тек жұп сандарды консольге шығар.</li>
-    <li><code>while</code> циклін пайдаланып, 10-нан 1-ге дейін кері санайтын бағдарлама жаз.</li>
-</ul>
-
+    // Ctrl+Enter — іске қосу, Tab — шегініс (4 бос орын)
+    let exitWithTab = false;
+    codeEl.addEventListener("blur", function () { exitWithTab = false; });
+    codeEl.addEventListener("keydown", function (e) {
+        const allowsTab = exitWithTab;
+        exitWithTab = e.key === "Escape";
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            runCode();
+        } else if (e.key === "Tab" && !e.shiftKey && !allowsTab) {
+            e.preventDefault();
+            const s = codeEl.selectionStart, end = codeEl.selectionEnd;
+            codeEl.setRangeText("    ", s, end, "end");
+        }
+    });
+})();
+</script>
 {% endblock %}

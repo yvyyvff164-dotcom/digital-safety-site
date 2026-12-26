@@ -1,46 +1,119 @@
 {% extends "base.html" %}
+
+{% block title %}Деректерді сұрыптау — Python оқу сайты{% endblock %}
+
+{% block page_assets %}
+<style>
+    /* ==========================================
+        Бетке арналған қосымша стилизация
+    ========================================== */
+
+    /* Ерекше карточка стильдері */
+    .card-purple {
+        border-left: 5px solid var(--primary-2);
+    }
+    .card-purple h4 {
+        color: var(--primary-2);
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .card-danger {
+        border-left: 5px solid #ef4444;
+    }
+    .card-danger h4 {
+        color: #ef4444;
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .card-warning {
+        border-left: 5px solid #f59e0b;
+    }
+    .card-warning h4 {
+        color: #f59e0b;
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .code-chip {
+        display: inline-block;
+        background: #0f172a;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-family: 'Fira Code', Consolas, Monaco, monospace;
+        font-size: 13px;
+    }
+
+    .course-answer { margin-top: 16px; }
+    .course-answer summary { font-weight: 700; cursor: pointer; }
+</style>
+{% endblock %}
+
 {% block content %}
 
-<h1>📊 Деректерді сұрыптау (Sorting)</h1>
+<h1 class="lesson-title">Деректерді сұрыптау</h1>
 
-<div class="video-wrapper">
-    <iframe 
-        src="https://www.youtube.com/embed/Qi5HEyla4_U" 
-        title="Python Sorting"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-    </iframe>
+<p class="course-objective">Сұрыптау мәндерді белгілі бір ретке келтіреді. Бұл сабақта жаңа сұрыпталған тізім жасау мен бастапқы тізімді орнында өзгертудің айырмасын тексересіз.</p>
+
+<details class="course-media">
+    <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Бейнесабақты көру</summary>
+    <div class="video-wrapper">
+        <iframe
+            loading="lazy"
+            src="https://www.youtube.com/embed/Qi5HEyla4_U"
+            title="Python сұрыптауы туралы бейнесабақ"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+</details>
+
+
+<h2>Өсу және кему реті</h2>
+
+<div class="feature-grid">
+    <div class="feature-card card-purple">
+        <h4>1. Өсу ретімен</h4>
+        <p>Кіші саннан үлкенге қарай реттеу. Әдепкі бойынша осылай істейді.</p>
+        <span class="code-chip" style="color: #38bdf8;">sandar.sort()</span>
+    </div>
+
+    <div class="feature-card card-danger">
+        <h4>2. Кему ретімен</h4>
+        <p>Үлкен саннан кішіге қарай кері реттеу.</p>
+        <span class="code-chip" style="color: #f87171;">sandar.sort(reverse=True)</span>
+    </div>
 </div>
 
-<p>
-    <strong>Сұрыптау</strong> — бұл элементтерді белгілі бір реттілікпен (өсу немесе кему ретімен) орналастыру процесі. Python-да тізімдерді сұрыптаудың екі негізгі жолы бар: <code>sort()</code> әдісі және <code>sorted()</code> функциясы.
-</p>
 
-<hr>
+<section class="course-example" aria-labelledby="worked-example">
+    <h3 id="worked-example">Мысал. Бір тізімнен екі түрлі реттілік алу</h3>
+    <p><code>sorted()</code> нәтижесін бөлек айнымалыға сақтауға болады. <code>reverse=True</code> мәндерді кему ретімен орналастырады. Бастапқы тізім орнында қалды.</p>
+    <pre class="course-code"><code>numbers = [5, 2, 9]
+print(sorted(numbers))                # [2, 5, 9]
+print(sorted(numbers, reverse=True))  # [9, 5, 2]
+print(numbers)                        # [5, 2, 9]</code></pre>
+</section>
 
-<h2>🛠 Сұрыптаудың негізгі түрлері</h2>
+<section class="course-practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">Практика</h2>
+    <h3>Ұпайларды бастапқы қалпын сақтап сұрыптау</h3>
+    <ol>
+        <li>Редактордың соңына <code>scores = [12, 7, 12, 19]</code> жолын қосыңыз.</li>
+        <li>Ұпайлардың кему ретімен жаңа тізімін алыңыз. Оны және бастапқы тізімді екі бөлек жолмен шығарыңыз.</li>
+    </ol>
+    <p><strong>Күтілетін нәтиже</strong> <code>[19, 12, 12, 7] және келесі жолда [12, 7, 12, 19]</code></p>
 
-<!-- Переключено на ваш глобальный класс .feature-grid -->
-<div class="feature-grid" style="margin-bottom: 30px;">
-    <div class="feature-card" style="border-left: 5px solid var(--primary-2); background: linear-gradient(180deg, rgba(0, 166, 251, 0.05) 0%, var(--surface) 100%);">
-        <h4 style="color: var(--primary-2); font-size: 20px; font-weight: 800; margin-bottom: 10px;">1. Өсу ретімен (Ascending)</h4>
-        <p style="color: var(--text-main);">Кіші саннан үлкенге қарай реттеу. Әдепкі бойынша осылай істейді.</p>
-        <code style="background: rgba(0, 0, 0, 0.05); padding: 4px 8px; border-radius: 6px; color: var(--primary-dark);">sandar.sort()</code>
-    </div>
-    <div class="feature-card" style="border-left: 5px solid var(--danger); background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, var(--surface) 100%);">
-        <h4 style="color: var(--danger); font-size: 20px; font-weight: 800; margin-bottom: 10px;">2. Кему ретімен (Descending)</h4>
-        <p style="color: var(--text-main);">Үлкен саннан кішіге қарай кері реттеу.</p>
-        <code style="background: rgba(0, 0, 0, 0.05); padding: 4px 8px; border-radius: 6px; color: var(--danger);">sandar.sort(reverse=True)</code>
-    </div>
-</div>
-
-<hr>
-
-<h2>🧪 Тәжірибе: Кодты тексеру</h2>
-<p>Төмендегі тізімдегі сандарды немесе сөздерді өзгертіп, сұрыптап көр:</p>
-
+<label class="course-output-label" for="code">Python редакторы</label>
 <div class="editor-container">
-    <textarea id="code" rows="12">
+    <textarea id="code" aria-describedby="code-hint" rows="13" autocomplete="off" autocapitalize="off" spellcheck="false">
 # 1. Сандар тізімі
 sandar = [42, 7, 100, 23, 1]
 sandar.sort()
@@ -48,29 +121,93 @@ print("Өсу ретімен:", sandar)
 
 # 2. Кері сұрыптау
 sandar.sort(reverse=True)
-print("Keму ретімен:", sandar)
+print("Кему ретімен:", sandar)
 
-# 3. Мәтіндерді сұрыптау (әліпби бойынша)
+# 3. Мәтіндерді таңба ретімен сұрыптау
 esimder = ["Sanzhar", "Arman", "Zere", "Bolat"]
-print("Әліпбимен:", sorted(esimder))
-    </textarea>
+print("Сұрыпталған есімдер:", sorted(esimder))
+
+# 4. sorted() түпнұсқа тізімді өзгертпейді
+print("Түпнұсқа тізім:", esimder)
+</textarea>
 </div>
 
-<button class="btn-run" onclick="runCode()">▶ Run Code</button>
+<div class="btn-row">
+    <button class="btn-run" id="run-btn" type="button">Кодты іске қосу</button>
+    <button class="btn-clear" id="clear-btn" type="button">Нәтижені тазалау</button>
+</div>
+<p class="hint" id="code-hint">Пернетақтамен іске қосу үшін Ctrl + Enter немесе ⌘ + Enter басыңыз.</p>
 
-<div style="margin-top: 15px; color: var(--text-soft); font-size: 14px;">Нәтиже:</div>
-<pre id="output">Нәтиже осында шығады...</pre>
+<p class="course-output-label" id="output-label">Нәтиже</p>
+<pre id="output" role="status" aria-labelledby="output-label" tabindex="0">Нәтиже осында шығады...</pre>
+    <details class="course-answer">
+        <summary class="lesson-disclosure"><span class="lesson-disclosure-mark" data-float-icon aria-hidden="true">▸</span> Шешім үлгісін көру</summary>
+        <pre class="course-code"><code>scores = [12, 7, 12, 19]
+print(sorted(scores, reverse=True))
+print(scores)</code></pre>
+    </details>
+</section>
 
-<div class="feature-card" style="margin-top: 30px; border-left: 5px solid var(--warning); background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, var(--surface) 100%);">
-    <h4 style="color: var(--warning); font-size: 20px; font-weight: 800; margin-bottom: 10px;">⚠️ Назар аударыңыз:</h4>
-    <p style="color: var(--text-main); margin-bottom: 0;"><code>sort()</code> әдісі тізімнің өзін өзгертеді, ал <code>sorted()</code> функциясы жаңа сұрыпталған тізімді қайтарады (түпнұсқа тізім өзгеріссіз қалады).</p>
+<div class="feature-card card-warning" style="margin-top: 30px;">
+    <h4><span data-float-icon aria-hidden="true">⚠️</span> Назар аударыңыз:</h4>
+    <p style="margin-bottom: 0;"><code>sort()</code> әдісі тізімнің өзін өзгертеді, ал <code>sorted()</code> функциясы жаңа сұрыпталған тізімді қайтарады (түпнұсқа тізім өзгеріссіз қалады).</p>
 </div>
 
-<a href="https://codepen.io/zlreibuh-the-sasster/pen/ogzvzje" 
-   target="_blank" 
-   class="btn-primary" 
-   style="text-decoration: none; display: inline-block; margin-top: 20px;">
-    🔀 CodePen-дегі сұрыптау тапсырмалары
+<a href="https://codepen.io/zlreibuh-the-sasster/pen/ogzvzje"
+   target="_blank"
+   rel="noopener"
+   class="btn-primary-action">
+    <span data-float-icon aria-hidden="true">🔀</span> CodePen-дегі сұрыптау тапсырмалары
 </a>
+{% endblock %}
 
+{% block lesson_scripts %}
+<script>
+(function () {
+    const lessonText = window.courseText;
+    const codeEl   = document.getElementById("code");
+    const outputEl = document.getElementById("output");
+    const runBtn   = document.getElementById("run-btn");
+    const clearBtn = document.getElementById("clear-btn");
+
+    const runLabel = runBtn.textContent;
+
+    async function runCode() {
+        if (runBtn.disabled) return;
+        const program = codeEl.value;
+
+        runBtn.disabled = true;
+        runBtn.textContent = lessonText("Іске қосылуда…", "Выполняется…");
+        outputEl.classList.remove("error");
+        outputEl.textContent = "";
+
+        try {
+            await window.PythonRuntime.run(program, text => { outputEl.textContent += text; });
+            if (!outputEl.textContent) {
+                outputEl.textContent = lessonText("Код сәтті орындалды (экранға ештеңе шықпады).", "Код выполнен (программа ничего не вывела).");
+            }
+        } catch (error) {
+            outputEl.classList.add("error");
+            outputEl.textContent += (outputEl.textContent ? "\n" : "") + lessonText("Қате: ", "Ошибка: ") + String(error);
+        } finally {
+            runBtn.disabled = false;
+            runBtn.textContent = runLabel;
+        }
+    }
+
+    runBtn.addEventListener("click", runCode);
+
+    clearBtn.addEventListener("click", function () {
+        outputEl.className = "";
+        outputEl.textContent = lessonText("Нәтиже осында шығады...", "Здесь появится результат...");
+    });
+
+    codeEl.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            if (!runBtn.disabled) runCode();
+        }
+    });
+})();
+</script>
 {% endblock %}
